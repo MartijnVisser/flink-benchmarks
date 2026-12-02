@@ -1,0 +1,202 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Nightly benchmarks of Flink's built-in SQL functions against the latest unmodified Flink
+# snapshot, on a standard GitHub-hosted runner. Each run is appended to the history on the
+# gh-pages branch, which serves the charts (tools/sql-function-benchmarks/site/index.html).
+#
+# Opt-in per repository: set the repository variable SQL_FUNCTION_BENCHMARKS to 'true'.
+
+name: SQL function benchmarks
+
+on:
+  schedule:
+    # Flink snapshots are deployed nightly around 00:20 UTC.
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      benchmarks:
+        description: 'JMH include pattern'
+        default: 'org\.apache\.flink\.sql\.benchmark\.SqlFunction(Slow)?Benchmark'
+      jmh-args:
+        description: 'Extra JMH arguments, e.g. "-f 1 -wi 1 -i 2" for a quick check'
+        default: ''
+      publish:
+        description: 'Append the results to the history on gh-pages'
+        type: boolean
+        default: true
+
+concurrency:
+  group: sql-function-benchmarks
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    if: vars.SQL_FUNCTION_BENCHMARKS == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    env:
+      BENCHMARKS: ${{ inputs.benchmarks || 'org\.apache\.flink\.sql\.benchmark\.SqlFunction(Slow)?Benchmark' }}
+      JMH_ARGS: ${{ inputs.jmh-args || '' }}
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: 17
+          distribution: 'temurin'
+
+      - name: Set Maven 3.8.6
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: 3.8.6
+
+      - name: Build against the latest Flink snapshot and check the cases
+        # SqlFunctionCasesTest checks results, constant folding and coverage on this snapshot. A
+        # failure, such as a new built-in function without a case, is reported but does not stop
+        # the night's measurements.
+        run: |
+          mvn -B -U -ntp package -Dtest=SqlFunctionCasesTest -Dmaven.test.failure.ignore=true
+          if grep -l -E '<(failure|error)' target/surefire-reports/TEST-*.xml > /dev/null 2>&1; then
+            echo "::warning::SqlFunctionCasesTest failed on this snapshot, see the build log"
+            {
+              echo '> [!WARNING]'
+              echo '> SqlFunctionCasesTest failed on this snapshot:'
+              sed -n 's/.*<\(failure\|error\) message="\([^"]*\)".*/> \2/p' target/surefire-reports/TEST-*.xml | cut -c1-500
+              echo
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Record Flink and runner metadata
+        id: meta
+        run: |
+          props=$(unzip -p target/benchmarks.jar .flink-runtime.version.properties)
+          commit=$(sed -n 's/^git.commit.id=//p' <<< "$props")
+          commit_time=$(sed -n 's/^git.commit.time=//p' <<< "$props")
+          flink_version=$(mvn -B -q help:evaluate -Dexpression=flink.version -DforceStdout)
+          meta_dir="$HOME/.m2/repository/org/apache/flink"
+          snapshots=$(for f in "$meta_dir"/*/"$flink_version"/maven-metadata-apache.snapshots.xml; do
+              sed -n 's:.*<timestamp>\(.*\)</timestamp>.*:\1:p;s:.*<buildNumber>\(.*\)</buildNumber>.*:\1:p' "$f" | paste -sd- -
+            done | sort -u)
+          if [ "$(wc -l <<< "$snapshots")" -ne 1 ]; then
+            echo "::error::Flink artifacts come from more than one snapshot: $(tr '\n' ' ' <<< "$snapshots")"
+            exit 1
+          fi
+          snapshot="${flink_version%-SNAPSHOT}-$snapshots"
+          cpu_model=$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)
+          jdk=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.runtime.version = //p')
+          {
+            echo "commit=$commit"
+            echo "commit_time=$commit_time"
+            echo "snapshot=$snapshot"
+            echo "cpu_model=$cpu_model"
+            echo "cpu_count=$(nproc)"
+            echo "jdk=$jdk"
+          } | tee -a "$GITHUB_OUTPUT"
+
+      - name: Run benchmarks
+        run: |
+          java -cp target/benchmarks.jar org.apache.flink.sql.benchmark.SqlFunctionCases > cases.json
+          # -r 1 -w 1 as in the nightly benchmark profile; forks and iteration counts from BenchmarkBase.
+          # A failing case is skipped rather than aborting the run; the summary lists it as missing.
+          java --add-opens java.base/java.util=ALL-UNNAMED -jar target/benchmarks.jar \
+            -r 1 -w 1 -prof gc -rf json -rff jmh-result.json $JMH_ARGS "$BENCHMARKS"
+
+      - name: Upload JMH results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jmh-result
+          path: |
+            jmh-result.json
+            cases.json
+          if-no-files-found: ignore
+
+      - name: Check out gh-pages
+        run: |
+          if git fetch --depth=1 origin gh-pages; then
+            git worktree add gh-pages FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages gh-pages
+          fi
+
+      - name: Record results
+        env:
+          FLINK_COMMIT: ${{ steps.meta.outputs.commit }}
+          FLINK_COMMIT_TIME: ${{ steps.meta.outputs.commit_time }}
+          FLINK_SNAPSHOT: ${{ steps.meta.outputs.snapshot }}
+          CPU_MODEL: ${{ steps.meta.outputs.cpu_model }}
+          CPU_COUNT: ${{ steps.meta.outputs.cpu_count }}
+          JDK: ${{ steps.meta.outputs.jdk }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 tools/sql-function-benchmarks/record_results.py \
+            --jmh-json jmh-result.json \
+            --cases-json cases.json \
+            --data-dir gh-pages \
+            --flink-commit "$FLINK_COMMIT" \
+            --flink-commit-time "$FLINK_COMMIT_TIME" \
+            --flink-snapshot "$FLINK_SNAPSHOT" \
+            --cpu-model "$CPU_MODEL" \
+            --cpu-count "$CPU_COUNT" \
+            --jdk "$JDK" \
+            --runner-image "$ImageOS-$ImageVersion" \
+            --run-url "$RUN_URL" \
+            >> "$GITHUB_STEP_SUMMARY"
+          cp tools/sql-function-benchmarks/site/index.html gh-pages/index.html
+          touch gh-pages/.nojekyll
+
+      - name: Publish to gh-pages
+        if: env.PUBLISH == 'true'
+        working-directory: gh-pages
+        env:
+          FLINK_COMMIT: ${{ steps.meta.outputs.commit }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "SQL function benchmarks for Flink $FLINK_COMMIT"
+          git push origin HEAD:gh-pages
+
+      - name: Set up Python for Otava
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Change points (Apache Otava)
+        continue-on-error: true
+        working-directory: gh-pages/data/otava
+        run: |
+          pip install -q apache-otava==0.8.0
+          runs=$(python3 -c 'import json; print(len(json.load(open("../history.json"))["runs"]))')
+          if [ "$runs" -lt 10 ]; then
+            echo "Otava: only $runs runs so far, skipping change point analysis." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          tests=$(ls *.csv | sed 's/\.csv$//')
+          {
+            echo '### Change points (Apache Otava)'
+            echo '```'
+            OTAVA_CONFIG=otava.yaml otava analyze $tests
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

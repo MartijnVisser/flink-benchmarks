@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!--
+ Licensed to the Apache Software Foundation (ASF) under one
+ or more contributor license agreements.  See the NOTICE file
+ distributed with this work for additional information
+ regarding copyright ownership.  The ASF licenses this file
+ to you under the Apache License, Version 2.0 (the
+ "License"); you may not use this file except in compliance
+ with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing,
+ software distributed under the License is distributed on an
+ "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ KIND, either express or implied.  See the License for the
+ specific language governing permissions and limitations
+ under the License.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flink SQL function benchmarks</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --line: #8a8a8a;
+    --border: rgba(11, 11, 11, 0.10);
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --other: #9c9c9c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface-1: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --line: #7a7a7a;
+      --border: rgba(255, 255, 255, 0.10);
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --series-3: #00a888;
+      --other: #6f6f6f;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --line: #7a7a7a;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --other: #6f6f6f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text-primary);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 24px 32px 48px;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 20px; max-width: 70em; }
+  .sub a, .card a, td a { color: inherit; }
+  .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .controls label { color: var(--text-secondary); display: flex; gap: 6px; align-items: center; }
+  select, input[type="search"] {
+    font: inherit; color: var(--text-primary); background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+  }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text-secondary); margin-bottom: 16px; }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px 10px; min-width: 0;
+  }
+  .card h2 { font-size: 14px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; gap: 8px; }
+  .card h2 .latest { font-weight: 400; color: var(--text-secondary); white-space: nowrap; }
+  .card h2 .latest strong { color: var(--text-primary); font-weight: 600; }
+  .expr { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-secondary);
+          margin: 2px 0 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .path { color: var(--text-secondary); font-size: 12px; margin: 0 0 6px; }
+  svg.chart { display: block; width: 100%; height: 190px; overflow: visible; }
+  svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  details { margin-top: 4px; color: var(--text-secondary); font-size: 12px; }
+  summary { cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin-top: 6px; }
+  th, td { text-align: right; padding: 2px 6px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    font-size: 12px; max-width: 320px;
+  }
+  .tooltip .v { font-size: 15px; font-weight: 600; }
+  .tooltip .m { color: var(--text-secondary); }
+  .empty { color: var(--text-secondary); padding: 40px 0; }
+  footer { margin-top: 32px; color: var(--text-secondary); font-size: 12px; max-width: 70em; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>Flink SQL built-in function benchmarks</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="controls">
+    <label>Range
+      <select id="range">
+        <option value="30">Last 30 runs</option>
+        <option value="90" selected>Last 90 runs</option>
+        <option value="0">All runs</option>
+      </select>
+    </label>
+    <label>Case <input type="search" id="filter" placeholder="UPPER, JSON, cast…"></label>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+  <footer>
+    Each chart shows the time per record of <code>SELECT &lt;expression&gt; FROM t</code> into a
+    blackhole sink, measured with JMH on a standard GitHub-hosted runner against the nightly Flink
+    snapshot; lower is better. Whiskers are JMH's 99.9% confidence interval. The <em>baseline</em>
+    case selects a column unchanged and measures everything except the function, so a step that
+    shows in every chart including the baseline is the runner or the framework, not a function.
+    Marker colour and shape show the runner's CPU model: hosted runners vary, so compare points of
+    the same model. Data: <a href="data/history.json">history.json</a> (the raw JMH result of each
+    run is linked from the table views) and <a href="data/otava/otava.yaml">Apache Otava inputs</a>.
+  </footer>
+  <div class="tooltip" id="tooltip" role="status"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const CPU_SLOTS = ["--series-1", "--series-2", "--series-3"];
+  const SHAPES = ["circle", "square", "triangle"];
+  const tooltip = document.getElementById("tooltip");
+  let history = [], cases = {}, cpuIndex = new Map();
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function runsText(n) { return n + (n === 1 ? " run" : " runs"); }
+  function svg(tag, attrs) {
+    const e = document.createElementNS(SVG_NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function fmtNs(v) {
+    if (v == null) return "–";
+    return v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  }
+  function shortDate(iso) { return iso.slice(0, 10); }
+  function cpuStyle(model) {
+    const i = cpuIndex.get(model);
+    if (i === undefined || i >= CPU_SLOTS.length) return { color: "var(--other)", shape: "diamond" };
+    return { color: "var(" + CPU_SLOTS[i] + ")", shape: SHAPES[i] };
+  }
+  function marker(shape, x, y, color) {
+    const r = 4;
+    let m;
+    if (shape === "circle") m = svg("circle", { cx: x, cy: y, r: r });
+    else if (shape === "square") m = svg("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 1 });
+    else if (shape === "triangle") m = svg("path", { d: `M${x},${y - r - 1}L${x + r + 1},${y + r}L${x - r - 1},${y + r}Z` });
+    else m = svg("path", { d: `M${x},${y - r - 1}L${x + r + 1},${y}L${x},${y + r + 1}L${x - r - 1},${y}Z` });
+    m.setAttribute("fill", color);
+    m.setAttribute("stroke", "var(--surface-1)");
+    m.setAttribute("stroke-width", "2");
+    return m;
+  }
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo || Math.abs(hi) || 1;
+    const step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 5, 10].map(f => f * mag).find(s => span / s <= n) || 10 * mag;
+    const ticks = [];
+    for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(+t.toFixed(10));
+    return ticks;
+  }
+
+  function legend() {
+    const box = document.getElementById("legend");
+    box.replaceChildren();
+    if (cpuIndex.size === 0) return;
+    box.appendChild(el("span", {}, "Runner CPU:"));
+    for (const [model] of cpuIndex) {
+      const s = cpuStyle(model);
+      const item = el("span");
+      const icon = svg("svg", { width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" });
+      icon.appendChild(marker(s.shape, 6, 6, s.color));
+      item.appendChild(icon);
+      item.appendChild(document.createTextNode(cpuIndex.get(model) >= CPU_SLOTS.length ? model + " (other)" : model));
+      box.appendChild(item);
+    }
+  }
+
+  function chart(name, runs) {
+    const points = runs.map(r => ({ run: r, res: r.results[name] })).filter(p => p.res && p.res.ns != null);
+    const card = el("section", { class: "card" });
+    const h = el("h2");
+    h.appendChild(el("span", {}, name));
+    const latest = el("span", { class: "latest" });
+    if (points.length) {
+      latest.appendChild(el("strong", {}, fmtNs(points[points.length - 1].res.ns)));
+      latest.appendChild(document.createTextNode(" ns/record"));
+    }
+    h.appendChild(latest);
+    card.appendChild(h);
+    const c = cases[name] || {};
+    if (c.expression) card.appendChild(el("p", { class: "expr", title: c.expression }, c.expression));
+    card.appendChild(el("p", { class: "path" }, c.path || ""));
+
+    const W = 400, H = 190, m = { l: 44, r: 8, t: 8, b: 22 };
+    const s = svg("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img",
+                           "aria-label": name + ": nanoseconds per record over " + runsText(points.length) });
+    if (points.length) {
+      const lo = Math.min(...points.map(p => p.res.ns_low ?? p.res.ns));
+      const hi = Math.max(...points.map(p => p.res.ns_high ?? p.res.ns));
+      const pad = Math.max((hi - lo) * 0.15, hi * 0.02);
+      const ticks = niceTicks(Math.max(0, lo - pad), hi + pad, 4);
+      const y0 = Math.min(ticks[0], lo - pad), y1 = Math.max(ticks[ticks.length - 1], hi + pad);
+      const X = i => m.l + (points.length === 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (points.length - 1));
+      const Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+      for (const t of ticks) {
+        s.appendChild(svg("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+        const label = svg("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" });
+        const step = ticks.length > 1 ? ticks[1] - ticks[0] : t;
+        label.textContent = t.toFixed(step >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(step))));
+        s.appendChild(label);
+      }
+      s.appendChild(svg("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1 }));
+      const firstLabel = svg("text", { x: m.l, y: H - 6, "text-anchor": "start" });
+      firstLabel.textContent = shortDate(points[0].run.time);
+      s.appendChild(firstLabel);
+      if (points.length > 1) {
+        const lastLabel = svg("text", { x: W - m.r, y: H - 6, "text-anchor": "end" });
+        lastLabel.textContent = shortDate(points[points.length - 1].run.time);
+        s.appendChild(lastLabel);
+      }
+      for (let i = 0; i < points.length; i++) {
+        const r = points[i].res;
+        if (r.ns_low != null && r.ns_high != null) {
+          s.appendChild(svg("line", { x1: X(i), x2: X(i), y1: Y(r.ns_low), y2: Y(r.ns_high),
+                                      stroke: "var(--line)", "stroke-width": 1 }));
+        }
+      }
+      s.appendChild(svg("path", { d: points.map((p, i) => (i ? "L" : "M") + X(i) + "," + Y(p.res.ns)).join(""),
+                                  fill: "none", stroke: "var(--line)", "stroke-width": 2, "stroke-linejoin": "round" }));
+      const showMarkers = points.length <= 120;
+      if (showMarkers) {
+        points.forEach((p, i) => {
+          const st = cpuStyle(p.run.env.cpu_model);
+          s.appendChild(marker(st.shape, X(i), Y(p.res.ns), st.color));
+        });
+      }
+      const cross = svg("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+      s.appendChild(cross);
+      const hit = svg("rect", { x: m.l - 12, y: 0, width: W - m.l - m.r + 24, height: H, fill: "transparent", tabindex: 0 });
+      const nearest = evt => {
+        const box = s.getBoundingClientRect();
+        const px = (evt.clientX - box.left) * W / box.width;
+        let best = 0;
+        points.forEach((p, i) => { if (Math.abs(X(i) - px) < Math.abs(X(best) - px)) best = i; });
+        return best;
+      };
+      const show = (i, cx, cy) => {
+        cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i));
+        cross.setAttribute("visibility", "visible");
+        showTooltip(name, points, i, cx, cy);
+      };
+      hit.addEventListener("pointermove", e => show(nearest(e), e.clientX, e.clientY));
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tooltip.style.display = "none"; });
+      hit.addEventListener("click", e => {
+        const p = points[nearest(e)];
+        window.open("https://github.com/apache/flink/commit/" + encodeURIComponent(p.run.flink.commit), "_blank", "noopener");
+      });
+      hit.addEventListener("focus", () => {
+        const box = s.getBoundingClientRect();
+        show(points.length - 1, box.right, box.top);
+      });
+      hit.addEventListener("blur", () => { cross.setAttribute("visibility", "hidden"); tooltip.style.display = "none"; });
+      s.appendChild(hit);
+    }
+    card.appendChild(s);
+    card.appendChild(dataTable(points));
+    return card;
+  }
+
+  function showTooltip(name, points, i, cx, cy) {
+    const p = points[i], r = p.res;
+    tooltip.replaceChildren();
+    const half = r.ns_low != null ? " ± " + fmtNs((r.ns_high - r.ns_low) / 2) : "";
+    tooltip.appendChild(el("div", { class: "v" }, fmtNs(r.ns) + half + " ns/record"));
+    const lines = [name];
+    if (r.alloc_bytes != null) lines.push(r.alloc_bytes.toFixed(0) + " B allocated per record");
+    lines.push("Flink " + p.run.flink.commit.slice(0, 10) + " (" + p.run.flink.commit_time + ")");
+    lines.push("Snapshot " + p.run.flink.snapshot);
+    lines.push("Run " + p.run.time + " on " + p.run.env.cpu_model);
+    if (i > 0) {
+      const prev = points[i - 1].res.ns;
+      lines.push(((r.ns - prev) / prev * 100).toFixed(1).replace(/^(?!-)/, "+") + "% vs previous run");
+    }
+    for (const line of lines) tooltip.appendChild(el("div", { class: "m" }, line));
+    tooltip.style.display = "block";
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    tooltip.style.left = Math.min(cx + 14, window.innerWidth - tw - 8) + "px";
+    tooltip.style.top = Math.max(8, cy - th - 10) + "px";
+  }
+
+  function dataTable(points) {
+    const d = el("details");
+    d.appendChild(el("summary", {}, "Table view (" + runsText(points.length) + ")"));
+    const t = el("table");
+    const head = el("tr");
+    for (const col of ["Run", "Flink commit", "ns/record", "±", "B/record", "CPU", "JMH"]) {
+      head.appendChild(el("th", col === "Flink commit" || col === "CPU" ? { class: "l" } : {}, col));
+    }
+    t.appendChild(head);
+    for (const p of points.slice().reverse()) {
+      const tr = el("tr");
+      tr.appendChild(el("td", {}, shortDate(p.run.time)));
+      const commit = el("td", { class: "l" });
+      const a = el("a", { href: "https://github.com/apache/flink/commit/" + encodeURIComponent(p.run.flink.commit) },
+                   p.run.flink.commit.slice(0, 10));
+      commit.appendChild(a);
+      tr.appendChild(commit);
+      tr.appendChild(el("td", {}, fmtNs(p.res.ns)));
+      tr.appendChild(el("td", {}, p.res.ns_low != null ? fmtNs((p.res.ns_high - p.res.ns_low) / 2) : "–"));
+      tr.appendChild(el("td", {}, p.res.alloc_bytes != null ? p.res.alloc_bytes.toFixed(0) : "–"));
+      tr.appendChild(el("td", { class: "l" }, p.run.env.cpu_model));
+      const raw = el("td");
+      if (p.run.raw) raw.appendChild(el("a", { href: "data/" + p.run.raw }, "json"));
+      tr.appendChild(raw);
+      t.appendChild(tr);
+    }
+    d.appendChild(t);
+    return d;
+  }
+
+  function render() {
+    const n = +document.getElementById("range").value;
+    const q = document.getElementById("filter").value.trim().toLowerCase();
+    const runs = n ? history.slice(-n) : history;
+    const names = [...new Set(runs.flatMap(r => Object.keys(r.results)))]
+      .filter(name => !q || name.toLowerCase().includes(q) || (cases[name]?.expression || "").toLowerCase().includes(q))
+      .sort((a, b) => a === "baseline" ? -1 : b === "baseline" ? 1 : a.localeCompare(b));
+    const grid = document.getElementById("grid");
+    grid.replaceChildren();
+    if (!names.length) grid.appendChild(el("p", { class: "empty" }, "No benchmark matches."));
+    for (const name of names) grid.appendChild(chart(name, runs));
+  }
+
+  Promise.all([
+    fetch("data/history.json").then(r => r.json()),
+    fetch("data/cases.json").then(r => r.ok ? r.json() : []).catch(() => [])
+  ]).then(([h, c]) => {
+    history = h.runs || [];
+    for (const x of c) cases[x.name] = x;
+    for (const r of history) if (!cpuIndex.has(r.env.cpu_model)) cpuIndex.set(r.env.cpu_model, cpuIndex.size);
+    const last = history[history.length - 1];
+    const sub = document.getElementById("sub");
+    sub.replaceChildren();
+    if (last) {
+      sub.appendChild(document.createTextNode(runsText(history.length) + ". Latest: Flink "));
+      sub.appendChild(el("a", { href: "https://github.com/apache/flink/commit/" + encodeURIComponent(last.flink.commit) },
+                         last.flink.commit.slice(0, 10)));
+      sub.appendChild(document.createTextNode(" (snapshot " + last.flink.snapshot + "), run " + last.time +
+                                              " on " + last.env.cpu_model + ", " + last.env.cpu_count + " vCPU, JDK " + last.env.jdk + "."));
+      if (last.run_url) {
+        sub.appendChild(document.createTextNode(" "));
+        sub.appendChild(el("a", { href: last.run_url }, "Workflow run"));
+      }
+    } else {
+      sub.textContent = "No runs recorded yet.";
+    }
+    legend();
+    render();
+  }).catch(err => { document.getElementById("sub").textContent = "Could not load data: " + err; });
+
+  document.getElementById("range").addEventListener("change", render);
+  document.getElementById("filter").addEventListener("input", render);
+})();
+</script>
+</body>
+</html>

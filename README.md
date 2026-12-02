@@ -52,6 +52,13 @@ We also support to run each benchmark once (with only one fork and one iteration
 mvn test -P test
 ```
 
+## SQL function benchmarks
+
+The benchmarks in `org.apache.flink.sql.benchmark` measure Flink's built-in SQL functions through the
+public Table API, and are excluded from the default suite. See
+[tools/sql-function-benchmarks](tools/sql-function-benchmarks/README.md) for the cases, how to run
+them and the nightly GitHub Actions workflow that publishes their results.
+
 ## Jenkins
 
 These benchmarks can be managed by Jenkins and represent result by Codespeed. There are `jenkinsfile`'s in `jenkinsfiles` folder
