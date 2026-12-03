@@ -1,0 +1,1055 @@
+{
+ "meta": {
+  "base_version": "2.3.0",
+  "base_commit": "c0f8d1a1e09f209885a88f9c19ceb9d9e9870283",
+  "head_commit": "e78a2beb98f72bc079c07223f52d48e52095c9d3",
+  "head_snapshot": "2.5-20261203.001959-39",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpu_count": "4",
+  "jdk": "17.0.21.1+2",
+  "run_url": "https://github.com/MartijnVisser/flink-benchmarks/actions/runs/47112164146",
+  "rounds": 3
+ },
+ "cases": [
+  {
+   "name": "arith_decimal",
+   "expression": "price * qty + price",
+   "path": "DECIMAL arithmetic (DecimalDataUtils)",
+   "base": {
+    "ns": 136.6679320112468,
+    "ns_low": 134.0300865823128,
+    "ns_high": 139.41169280391713,
+    "iterations": 30,
+    "alloc_bytes": 404.98739197333333
+   },
+   "head": {
+    "ns": 114.30831044887242,
+    "ns_low": 111.86523562811377,
+    "ns_high": 116.86047861115873,
+    "iterations": 30,
+    "alloc_bytes": 349.0439212
+   },
+   "change": -0.16360547228104938,
+   "round_changes": [
+    -0.16441875528858418,
+    -0.14237895423327107,
+    -0.18382571669679415
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "arith_int",
+   "expression": "i * 3 + i2 - i3 % 7",
+   "path": "Inline primitive arithmetic (ScalarOperatorGens)",
+   "base": {
+    "ns": 77.4880054666197,
+    "ns_low": 71.3317030975803,
+    "ns_high": 84.807325122408,
+    "iterations": 30,
+    "alloc_bytes": 29.029156
+   },
+   "head": {
+    "ns": 67.13204816488864,
+    "ns_low": 63.57656390644525,
+    "ns_high": 71.10876670922543,
+    "iterations": 30,
+    "alloc_bytes": 29.01140148
+   },
+   "change": -0.1336459396440678,
+   "round_changes": [
+    -0.13781457569269584,
+    -0.1623363371432952,
+    -0.10340892653094724
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "array_constructor",
+   "expression": "CARDINALITY(ARRAY[i, i2, i3]) + ARRAY[i, i2, i3][2]",
+   "path": "ARRAY constructor written per row, element access, CARDINALITY",
+   "base": {
+    "ns": 83.85183374853598,
+    "ns_low": 80.29451889936207,
+    "ns_high": 87.73896225440443,
+    "iterations": 30,
+    "alloc_bytes": 29.148287893333332
+   },
+   "head": {
+    "ns": 79.1185311790238,
+    "ns_low": 76.29099734644636,
+    "ns_high": 82.16372280207176,
+    "iterations": 30,
+    "alloc_bytes": 29.072315226666667
+   },
+   "change": -0.056448408554867435,
+   "round_changes": [
+    -0.050046532830190116,
+    -0.041996069143354076,
+    -0.07641390385751945
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "array_contains",
+   "expression": "ARRAY_CONTAINS(arr, i)",
+   "path": "Array functions with a generated element comparison (ARRAY_CONTAINS, ARRAY_POSITION, ...)",
+   "base": {
+    "ns": 192.48959203435396,
+    "ns_low": 185.93540466115303,
+    "ns_high": 199.52273002203387,
+    "iterations": 30,
+    "alloc_bytes": 330.36183042666664
+   },
+   "head": {
+    "ns": 186.26965326455544,
+    "ns_low": 174.04125480816774,
+    "ns_high": 200.34628222845114,
+    "iterations": 30,
+    "alloc_bytes": 177.86082125333334
+   },
+   "change": -0.03231311731747255,
+   "round_changes": [
+    -0.11260050932560539,
+    -0.03240726230649271,
+    0.06690865724601425
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "baseline",
+   "expression": "s",
+   "path": "No function: the column is copied to the output row",
+   "base": {
+    "ns": 106.4154077633178,
+    "ns_low": 105.12803203481616,
+    "ns_high": 107.73470425051433,
+    "iterations": 30,
+    "alloc_bytes": 256.25234757333334
+   },
+   "head": {
+    "ns": 70.06192599793611,
+    "ns_low": 68.2982461951164,
+    "ns_high": 71.91910806929198,
+    "iterations": 30,
+    "alloc_bytes": 76.98472261333333
+   },
+   "change": -0.3416185919828144,
+   "round_changes": [
+    -0.36084935057226986,
+    -0.33177507618271695,
+    -0.33142189969753555
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "case_chain",
+   "expression": "CASE WHEN i < -900000 THEN 'b00' WHEN i < -800000 THEN 'b01' WHEN i < -700000 THEN 'b02' WHEN i < -600000 THEN 'b03' WHEN i < -500000 THEN 'b04' WHEN i < -400000 THEN 'b05' WHEN i < -300000 THEN 'b06' WHEN i < -200000 THEN 'b07' WHEN i < -100000 THEN 'b08' WHEN i < 0 THEN 'b09' WHEN i < 100000 THEN 'b10' WHEN i < 200000 THEN 'b11' WHEN i < 300000 THEN 'b12' WHEN i < 400000 THEN 'b13' WHEN i < 500000 THEN 'b14' WHEN i < 600000 THEN 'b15' WHEN i < 700000 THEN 'b16' WHEN i < 800000 THEN 'b17' WHEN i < 900000 THEN 'b18' ELSE 'b19' END",
+   "path": "CASE with 20 branches",
+   "base": {
+    "ns": 141.2991143581309,
+    "ns_low": 136.18915304056424,
+    "ns_high": 146.80748680905594,
+    "iterations": 30,
+    "alloc_bytes": 31.398960693333333
+   },
+   "head": {
+    "ns": 110.16481607533213,
+    "ns_low": 105.89587486391503,
+    "ns_high": 114.79239959566411,
+    "iterations": 30,
+    "alloc_bytes": 29.54765892
+   },
+   "change": -0.22034319481923337,
+   "round_changes": [
+    -0.22610238715452258,
+    -0.22560992380126732,
+    -0.20923574501745945
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "cast_string_to_int",
+   "expression": "CAST(s_int AS INT)",
+   "path": "StringToNumericPrimitiveCastRule (BinaryStringDataUtil.toInt)",
+   "base": {
+    "ns": 157.3213376021185,
+    "ns_low": 155.2798596010268,
+    "ns_high": 159.41720970977053,
+    "iterations": 30,
+    "alloc_bytes": 412.99220261333335
+   },
+   "head": {
+    "ns": 130.43036948019173,
+    "ns_low": 128.98814447804102,
+    "ns_high": 131.90521038985835,
+    "iterations": 30,
+    "alloc_bytes": 245.03653397333332
+   },
+   "change": -0.17093020267814352,
+   "round_changes": [
+    -0.18002618407015036,
+    -0.174603248059643,
+    -0.1581575810783804
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "cast_string_to_timestamp",
+   "expression": "CAST(s_ts AS TIMESTAMP(3))",
+   "path": "StringToTimestampCastRule (BinaryStringDataUtil.toTimestamp)",
+   "base": {
+    "ns": 2349.5387186823923,
+    "ns_low": 2281.534030040866,
+    "ns_high": 2421.721926750553,
+    "iterations": 30,
+    "alloc_bytes": 4433.9090672
+   },
+   "head": {
+    "ns": 2228.647467706789,
+    "ns_low": 2172.8777509200922,
+    "ns_high": 2287.3554014010056,
+    "iterations": 30,
+    "alloc_bytes": 4250.294474933333
+   },
+   "change": -0.051453185263275136,
+   "round_changes": [
+    -0.08245071221052136,
+    -0.01554031834756553,
+    -0.05709214660008022
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "coalesce",
+   "expression": "COALESCE(s_n, s)",
+   "path": "COALESCE and IFNULL (generateCoalesce); s_n is 20% NULL",
+   "base": {
+    "ns": 154.0161445436588,
+    "ns_low": 151.70342091632918,
+    "ns_high": 156.4004749132217,
+    "iterations": 30,
+    "alloc_bytes": 437.95260648
+   },
+   "head": {
+    "ns": 77.53125605022007,
+    "ns_low": 76.36396146961883,
+    "ns_high": 78.73479097748219,
+    "iterations": 30,
+    "alloc_bytes": 115.25501582666666
+   },
+   "change": -0.49660305885502576,
+   "round_changes": [
+    -0.4914229507289768,
+    -0.5065477806802371,
+    -0.4918058084675557
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "compare_string",
+   "expression": "s = s2 OR s < s2",
+   "path": "STRING comparison (BinaryStringData.equals/compareTo)",
+   "base": {
+    "ns": 181.84731292912304,
+    "ns_low": 179.30669853784434,
+    "ns_high": 184.4609585414794,
+    "iterations": 30,
+    "alloc_bytes": 483.65060264
+   },
+   "head": {
+    "ns": 110.90112928742117,
+    "ns_low": 108.74298267841331,
+    "ns_high": 113.14667288380045,
+    "iterations": 30,
+    "alloc_bytes": 125.08549376
+   },
+   "change": -0.3901415011249241,
+   "round_changes": [
+    -0.39852969914008496,
+    -0.3898286138552509,
+    -0.3821783139260311
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "concat_function",
+   "expression": "CONCAT(s, '-', s2)",
+   "path": "CONCAT and CONCAT_WS on bytes (BinaryStringDataUtil.concat)",
+   "base": {
+    "ns": 245.66840609558992,
+    "ns_low": 240.83587545501732,
+    "ns_high": 250.69884369727305,
+    "iterations": 30,
+    "alloc_bytes": 736.0573990133333
+   },
+   "head": {
+    "ns": 180.15577812602956,
+    "ns_low": 178.26541671937082,
+    "ns_high": 182.08666075312334,
+    "iterations": 30,
+    "alloc_bytes": 377.5045936266667
+   },
+   "change": -0.26667095297581445,
+   "round_changes": [
+    -0.2572724267267169,
+    -0.26736086891945654,
+    -0.2755481188337201
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "concat_operator",
+   "expression": "s || s2",
+   "path": "The || operator: decodes to java.lang.String and re-encodes (StringCallGen)",
+   "base": {
+    "ns": 269.0357987260962,
+    "ns_low": 264.6907523295927,
+    "ns_high": 273.5258786511543,
+    "iterations": 30,
+    "alloc_bytes": 701.6331766933333
+   },
+   "head": {
+    "ns": 176.97561761904498,
+    "ns_low": 174.326030495107,
+    "ns_high": 179.70699012704011,
+    "iterations": 30,
+    "alloc_bytes": 296.30568480000005
+   },
+   "change": -0.3421856182075499,
+   "round_changes": [
+    -0.33603426492422295,
+    -0.3395045532648787,
+    -0.35110224743224083
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "date_format",
+   "expression": "DATE_FORMAT(ts, 'yyyy-MM-dd HH:mm:ss')",
+   "path": "DATE_FORMAT on TIMESTAMP (DateTimeUtils.formatTimestamp, cached formatter)",
+   "base": {
+    "ns": 369.1553326461695,
+    "ns_low": 361.3079037843425,
+    "ns_high": 377.3512142720852,
+    "iterations": 30,
+    "alloc_bytes": 650.9272377777778
+   },
+   "head": {
+    "ns": 377.7948795855598,
+    "ns_low": 369.2075518667934,
+    "ns_high": 386.79118157926433,
+    "iterations": 30,
+    "alloc_bytes": 651.6378106666666
+   },
+   "change": 0.023403554480604383,
+   "round_changes": [
+    0.031915870078832675,
+    0.004038523253164561,
+    0.03441510997222452
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "extract_date_unit",
+   "expression": "YEAR(ts) + MONTH(ts) + DAYOFMONTH(ts)",
+   "path": "YEAR, MONTH, DAYOFMONTH and other date units (DateTimeUtils.extractFromDate)",
+   "base": {
+    "ns": 134.54415892574406,
+    "ns_low": 128.45144994939534,
+    "ns_high": 141.2436263956058,
+    "iterations": 30,
+    "alloc_bytes": 29.38276944
+   },
+   "head": {
+    "ns": 136.82676444017193,
+    "ns_low": 132.54990476006407,
+    "ns_high": 141.38882088491465,
+    "iterations": 30,
+    "alloc_bytes": 29.65364872
+   },
+   "change": 0.01696547462671827,
+   "round_changes": [
+    0.050884105161966176,
+    0.060879726086829455,
+    -0.06204756596766037
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "extract_time_unit",
+   "expression": "HOUR(ts) * 60 + MINUTE(ts)",
+   "path": "EXTRACT of time units, inline (ExtractCallGen)",
+   "base": {
+    "ns": 69.73688569819257,
+    "ns_low": 67.51744448945875,
+    "ns_high": 72.10720194234969,
+    "iterations": 30,
+    "alloc_bytes": 29.71149801333333
+   },
+   "head": {
+    "ns": 75.48500714108538,
+    "ns_low": 70.02535444889178,
+    "ns_high": 81.86799239866178,
+    "iterations": 30,
+    "alloc_bytes": 29.56874996
+   },
+   "change": 0.08242584086375104,
+   "round_changes": [
+    0.17164666205576173,
+    -0.024029812588070576,
+    0.11157263510202275
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "greatest",
+   "expression": "GREATEST(i, i2, i3)",
+   "path": "GREATEST and LEAST (generateGreatestLeast)",
+   "base": {
+    "ns": 77.94723295755409,
+    "ns_low": 76.07637285281405,
+    "ns_high": 79.91242884414879,
+    "iterations": 30,
+    "alloc_bytes": 77.43865584
+   },
+   "head": {
+    "ns": 76.72586499345503,
+    "ns_low": 74.38767978454501,
+    "ns_high": 79.21581004754832,
+    "iterations": 30,
+    "alloc_bytes": 77.34627346666667
+   },
+   "change": -0.01566916384016037,
+   "round_changes": [
+    -0.008731896139180795,
+    -0.0231265280823566,
+    -0.014940015435350174
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "in_list",
+   "expression": "i IN (1, 5, 42, 77, 1000, 4096, 9999, 31337)",
+   "path": "IN over literals: Sarg to SearchOperatorGen, reusable hash set",
+   "base": {
+    "ns": 75.04954639669134,
+    "ns_low": 72.51320281468062,
+    "ns_high": 77.76975186780507,
+    "iterations": 30,
+    "alloc_bytes": 28.96620248
+   },
+   "head": {
+    "ns": 82.60270146031243,
+    "ns_low": 77.434620437383,
+    "ns_high": 88.50996445254539,
+    "iterations": 30,
+    "alloc_bytes": 29.00708484
+   },
+   "change": 0.1006422480383451,
+   "round_changes": [
+    0.19125793077679898,
+    0.02492431185444577,
+    0.0987608215285547
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "json_object",
+   "expression": "JSON_OBJECT(KEY 'a' VALUE s, KEY 'b' VALUE i)",
+   "path": "JSON_OBJECT and JSON_ARRAY construction (SqlJsonUtils.serializeJson)",
+   "base": {
+    "ns": 893.7317372196261,
+    "ns_low": 870.0845393093908,
+    "ns_high": 918.7002141936641,
+    "iterations": 30,
+    "alloc_bytes": 1729.1902789333333
+   },
+   "head": {
+    "ns": 860.6059734800521,
+    "ns_low": 823.3635773203091,
+    "ns_high": 901.3770776938678,
+    "iterations": 30,
+    "alloc_bytes": 1529.6918985333334
+   },
+   "change": -0.037064548969277245,
+   "round_changes": [
+    -0.05134582621501227,
+    -0.0037602562665373096,
+    -0.05579600694271303
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "json_value",
+   "expression": "JSON_VALUE(s_json, '$.address.city')",
+   "path": "JSON_VALUE and JSON_QUERY (SqlJsonUtils, one parse per input per record)",
+   "base": {
+    "ns": 1877.0575039576904,
+    "ns_low": 1840.6104892740568,
+    "ns_high": 1914.977095708821,
+    "iterations": 30,
+    "alloc_bytes": 3424.5541599999997
+   },
+   "head": {
+    "ns": 1838.0060375397945,
+    "ns_low": 1802.6868092936297,
+    "ns_high": 1874.7369108758453,
+    "iterations": 30,
+    "alloc_bytes": 3133.4990957333334
+   },
+   "change": -0.020804619110260436,
+   "round_changes": [
+    -0.01766181742799855,
+    -0.02926277231578367,
+    -0.01565957615530822
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "json_value_x4",
+   "expression": "CONCAT(JSON_VALUE(s_json, '$.name'), JSON_VALUE(s_json, '$.address.city'), JSON_VALUE(s_json, '$.address.zip'), JSON_VALUE(s_json, '$.id'))",
+   "path": "Four JSON_VALUE calls on one column: the parse is shared (JsonParseReuse)",
+   "base": {
+    "ns": 6765.144887200326,
+    "ns_low": 6712.154230870924,
+    "ns_high": 6818.978895589422,
+    "iterations": 30,
+    "alloc_bytes": 12489.216661333334
+   },
+   "head": {
+    "ns": 3416.5512000433755,
+    "ns_low": 3374.938197912535,
+    "ns_high": 3459.2031898784658,
+    "iterations": 30,
+    "alloc_bytes": 6797.237136266666
+   },
+   "change": -0.49497737934519326,
+   "round_changes": [
+    -0.49577600623530227,
+    -0.5035289569963157,
+    -0.48550362901212585
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "like_column_pattern",
+   "expression": "s LIKE s_pat",
+   "path": "LIKE with a column pattern: compiles a regex per row (SqlLikeUtils.like)",
+   "base": {
+    "ns": 934.5620361269251,
+    "ns_low": 908.0540671064396,
+    "ns_high": 962.6641870582982,
+    "iterations": 30,
+    "alloc_bytes": 1736.9450837333334
+   },
+   "head": {
+    "ns": 869.327971233322,
+    "ns_low": 855.7942198567767,
+    "ns_high": 883.2966532119235,
+    "iterations": 30,
+    "alloc_bytes": 1389.3502621333332
+   },
+   "change": -0.06980174923855298,
+   "round_changes": [
+    -0.04277653842547635,
+    -0.08256557238619977,
+    -0.08362264991280488
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "like_literal",
+   "expression": "s LIKE '%es%'",
+   "path": "LIKE with a literal pattern: inlined contains check (LikeCallGen)",
+   "base": {
+    "ns": 149.49440691173936,
+    "ns_low": 143.03309530637944,
+    "ns_high": 156.56709733240353,
+    "iterations": 30,
+    "alloc_bytes": 256.270536
+   },
+   "head": {
+    "ns": 114.64391135272197,
+    "ns_low": 109.76597646593483,
+    "ns_high": 119.97555380047602,
+    "iterations": 30,
+    "alloc_bytes": 77.03560272
+   },
+   "change": -0.23312240423545028,
+   "round_changes": [
+    -0.23901320704668794,
+    -0.22597553511944157,
+    -0.23530783863533378
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "map_get",
+   "expression": "m['k3']",
+   "path": "MAP element access (generateMapGet, linear key scan)",
+   "base": {
+    "ns": 227.84831433826145,
+    "ns_low": 223.7453425980105,
+    "ns_high": 232.10457505491124,
+    "iterations": 30,
+    "alloc_bytes": 645.1344817600001
+   },
+   "head": {
+    "ns": 188.77408642858634,
+    "ns_low": 184.99800868430776,
+    "ns_high": 192.7075266185344,
+    "iterations": 30,
+    "alloc_bytes": 317.090212
+   },
+   "change": -0.17149228434345964,
+   "round_changes": [
+    -0.14997667778460777,
+    -0.17515642922867403,
+    -0.18931645297371757
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "math_double",
+   "expression": "LN(d) + SIN(d) + SQRT(d)",
+   "path": "java.lang.Math calls; SQRT is rewritten to POWER(d, 0.5 DECIMAL)",
+   "base": {
+    "ns": 94.12551106418164,
+    "ns_low": 89.92581853250753,
+    "ns_high": 98.73668649338985,
+    "iterations": 30,
+    "alloc_bytes": 29.0574062
+   },
+   "head": {
+    "ns": 92.85443663957933,
+    "ns_low": 89.64712601065085,
+    "ns_high": 96.29975891684397,
+    "iterations": 30,
+    "alloc_bytes": 29.051891906666665
+   },
+   "change": -0.013504037430783211,
+   "round_changes": [
+    0.007348426400785257,
+    -0.10158151178835795,
+    0.057771779760807496
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "parse_url",
+   "expression": "PARSE_URL(s_url, 'HOST')",
+   "path": "PARSE_URL; every row has a different URL, so the 64-entry URL cache misses",
+   "base": {
+    "ns": 795.6460315601025,
+    "ns_low": 777.3551946846467,
+    "ns_high": 814.8183607890398,
+    "iterations": 30,
+    "alloc_bytes": 1096.6987648
+   },
+   "head": {
+    "ns": 713.0716132351386,
+    "ns_low": 696.596052280757,
+    "ns_high": 730.3453977755561,
+    "iterations": 30,
+    "alloc_bytes": 865.7331841333335
+   },
+   "change": -0.10378285701124168,
+   "round_changes": [
+    -0.08412009151531286,
+    -0.10385714729540374,
+    -0.12273223387440835
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "regexp_count",
+   "expression": "REGEXP_COUNT(s_csv, '[0-9]+')",
+   "path": "REGEXP_COUNT, REGEXP_INSTR, REGEXP_SUBSTR, REGEXP_EXTRACT_ALL: runtime class, pattern from the thread-local cache",
+   "base": {
+    "ns": 936.9624211930679,
+    "ns_low": 897.6689409195944,
+    "ns_high": 979.8533425929213,
+    "iterations": 30,
+    "alloc_bytes": 646.2003845333334
+   },
+   "head": {
+    "ns": 837.2950653869715,
+    "ns_low": 819.5122023310264,
+    "ns_high": 855.8667987086658,
+    "iterations": 30,
+    "alloc_bytes": 424.31131906666667
+   },
+   "change": -0.10637284223116061,
+   "round_changes": [
+    -0.0814752627770563,
+    -0.14714748717896375,
+    -0.0910138497099574
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "regexp_extract",
+   "expression": "REGEXP_EXTRACT(s_csv, '([a-z]+)-(\\d+)', 2)",
+   "path": "REGEXP, REGEXP_EXTRACT, REGEXP_REPLACE: literal pattern compiled once at codegen",
+   "base": {
+    "ns": 807.336619590353,
+    "ns_low": 785.1365097205556,
+    "ns_high": 830.8286979081822,
+    "iterations": 30,
+    "alloc_bytes": 1862.1746094666667
+   },
+   "head": {
+    "ns": 361.60538632478125,
+    "ns_low": 354.0887976683876,
+    "ns_high": 369.44802019518954,
+    "iterations": 30,
+    "alloc_bytes": 503.86945386666673
+   },
+   "change": -0.5521008491993565,
+   "round_changes": [
+    -0.5267253222295389,
+    -0.5706526334112276,
+    -0.5577216629474286
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "replace",
+   "expression": "REPLACE(s, 'a', 'xy')",
+   "path": "Helpers that decode to java.lang.String: REPLACE, LPAD, RPAD, REPEAT, OVERLAY, INITCAP",
+   "base": {
+    "ns": 179.54144402130854,
+    "ns_low": 177.40091926206904,
+    "ns_high": 181.7342549374737,
+    "iterations": 30,
+    "alloc_bytes": 371.09310266666665
+   },
+   "head": {
+    "ns": 139.4502286719346,
+    "ns_low": 136.65392249507659,
+    "ns_high": 142.363365380365,
+    "iterations": 30,
+    "alloc_bytes": 169.01055509333332
+   },
+   "change": -0.22329783280909654,
+   "round_changes": [
+    -0.22560233909442806,
+    -0.21659576224949373,
+    -0.22756243542911292
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "round_double",
+   "expression": "ROUND(d, 2)",
+   "path": "ROUND and TRUNCATE on DOUBLE (SqlFunctionUtils.sround, BigDecimal per row)",
+   "base": {
+    "ns": 359.92046345462904,
+    "ns_low": 355.2968290564191,
+    "ns_high": 364.6660233114937,
+    "iterations": 30,
+    "alloc_bytes": 329.5922304
+   },
+   "head": {
+    "ns": 370.12362274710136,
+    "ns_low": 364.6095094830912,
+    "ns_high": 375.8070806777848,
+    "iterations": 30,
+    "alloc_bytes": 329.97879431111113
+   },
+   "change": 0.028348372289086265,
+   "round_changes": [
+    0.019975143967887687,
+    0.014612625085008712,
+    0.05073119295209105
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "sha256",
+   "expression": "SHA256(s)",
+   "path": "MD5 and SHA* with a reusable MessageDigest",
+   "base": {
+    "ns": 324.45121413267844,
+    "ns_low": 314.97760291392467,
+    "ns_high": 334.5123745289477,
+    "iterations": 30,
+    "alloc_bytes": 620.7471467555556
+   },
+   "head": {
+    "ns": 302.70113903039413,
+    "ns_low": 295.7548645350382,
+    "ns_high": 309.9815499124704,
+    "iterations": 30,
+    "alloc_bytes": 477.19206013333337
+   },
+   "change": -0.0670365039638594,
+   "round_changes": [
+    -0.06770178000509164,
+    -0.07465397271853647,
+    -0.05872615833319228
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "similar_to",
+   "expression": "s SIMILAR TO 'This (is)? a (test)+ Strin_*'",
+   "path": "SIMILAR TO: translates and compiles the regex on every call",
+   "base": {
+    "ns": 963.737168323698,
+    "ns_low": 931.7110230518707,
+    "ns_high": 998.043387444278,
+    "iterations": 30,
+    "alloc_bytes": 2472.3186742666667
+   },
+   "head": {
+    "ns": 935.8303151287936,
+    "ns_low": 906.1710135796302,
+    "ns_high": 967.4968326827411,
+    "iterations": 30,
+    "alloc_bytes": 2271.2018846666665
+   },
+   "change": -0.028956912851503924,
+   "round_changes": [
+    0.0019718569892872573,
+    -0.030495578740534546,
+    -0.05923705484606723
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "split",
+   "expression": "SPLIT(s_csv, ',')",
+   "path": "SPLIT to ARRAY<STRING> (BinaryStringDataUtil.splitByWholeSeparatorPreserveAllTokens)",
+   "base": {
+    "ns": 515.6155453769173,
+    "ns_low": 501.2879175586168,
+    "ns_high": 530.786284731106,
+    "iterations": 30,
+    "alloc_bytes": 768.3462036444445
+   },
+   "head": {
+    "ns": 465.43881347426435,
+    "ns_low": 449.5238464836148,
+    "ns_high": 482.52205070241286,
+    "iterations": 30,
+    "alloc_bytes": 546.3734344888888
+   },
+   "change": -0.09731423412762619,
+   "round_changes": [
+    -0.09433309787047117,
+    -0.12359348354490063,
+    -0.07374166624197753
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "startswith",
+   "expression": "STARTSWITH(s, 'ab')",
+   "path": "Runtime-class call with a trivial body: the bridging cost of every such function",
+   "base": {
+    "ns": 120.66467659841301,
+    "ns_low": 119.26299324650745,
+    "ns_high": 122.09969941041393,
+    "iterations": 30,
+    "alloc_bytes": 256.35260194666665
+   },
+   "head": {
+    "ns": 80.56855946840042,
+    "ns_low": 79.35235165411068,
+    "ns_high": 81.82262841519173,
+    "iterations": 30,
+    "alloc_bytes": 77.04269626666667
+   },
+   "change": -0.33229374378930654,
+   "round_changes": [
+    -0.34422704935978143,
+    -0.3256599971723233,
+    -0.3267251484135145
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "substring_utf8",
+   "expression": "SUBSTRING(s_utf8, 2, 5)",
+   "path": "SUBSTRING, SUBSTR, LEFT, RIGHT (BinaryStringDataUtil.substringSQL), on non-ASCII text",
+   "base": {
+    "ns": 282.01865556564127,
+    "ns_low": 272.6666252450291,
+    "ns_high": 292.0349898998062,
+    "iterations": 30,
+    "alloc_bytes": 433.00667165333334
+   },
+   "head": {
+    "ns": 233.77344411060525,
+    "ns_low": 231.7863073168702,
+    "ns_high": 235.79494754394156,
+    "iterations": 30,
+    "alloc_bytes": 246.59715658666667
+   },
+   "change": -0.17107099301027162,
+   "round_changes": [
+    -0.2317778459942924,
+    -0.13536522072436707,
+    -0.14552913838559056
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "timestampdiff_month",
+   "expression": "TIMESTAMPDIFF(MONTH, ts, ts2)",
+   "path": "Temporal arithmetic after the Calcite rewrite (DateTimeUtils.subtractMonths)",
+   "base": {
+    "ns": 388.71995583873155,
+    "ns_low": 384.4639759379489,
+    "ns_high": 393.07121708606485,
+    "iterations": 30,
+    "alloc_bytes": 77.47211591111112
+   },
+   "head": {
+    "ns": 391.6112454865177,
+    "ns_low": 385.942793560499,
+    "ns_high": 397.44868776355236,
+    "iterations": 30,
+    "alloc_bytes": 78.42563608888888
+   },
+   "change": 0.007437975859890367,
+   "round_changes": [
+    0.02729474733886872,
+    0.005734853869542089,
+    -0.010309742943380273
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "name": "to_timestamp",
+   "expression": "TO_TIMESTAMP(s_ts, 'yyyy-MM-dd HH:mm:ss')",
+   "path": "TO_TIMESTAMP, TO_DATE, UNIX_TIMESTAMP(string) parsing (DateTimeUtils.parseTimestampData)",
+   "base": {
+    "ns": 937.746614628284,
+    "ns_low": 891.0896515854001,
+    "ns_high": 989.5593993960285,
+    "iterations": 30,
+    "alloc_bytes": 1089.8588833333333
+   },
+   "head": {
+    "ns": 822.1935328695156,
+    "ns_low": 803.4564095118267,
+    "ns_high": 841.8254470088658,
+    "iterations": 30,
+    "alloc_bytes": 884.1025064
+   },
+   "change": -0.12322420572488313,
+   "round_changes": [
+    -0.09800758282372724,
+    -0.1789804961868735,
+    -0.09259763909818242
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "trim",
+   "expression": "TRIM(s)",
+   "path": "TRIM, LTRIM, RTRIM, BTRIM (BinaryStringDataUtil.trim)",
+   "base": {
+    "ns": 184.6790599581321,
+    "ns_low": 182.32562937811625,
+    "ns_high": 187.09404043898755,
+    "iterations": 30,
+    "alloc_bytes": 614.6322674666667
+   },
+   "head": {
+    "ns": 156.58037916449788,
+    "ns_low": 154.30147477381257,
+    "ns_high": 158.9276076890114,
+    "iterations": 30,
+    "alloc_bytes": 435.39540661333336
+   },
+   "change": -0.1521487103085989,
+   "round_changes": [
+    -0.14667837359808844,
+    -0.15715222362322323,
+    -0.15266921231186836
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "try_cast_failing",
+   "expression": "TRY_CAST(s AS INT)",
+   "path": "TRY_CAST on values that never parse: the cast rule plus a caught exception per row",
+   "base": {
+    "ns": 2090.0446972760055,
+    "ns_low": 2057.525398530751,
+    "ns_high": 2123.608442051319,
+    "iterations": 30,
+    "alloc_bytes": 1364.8739661333332
+   },
+   "head": {
+    "ns": 2006.986268125376,
+    "ns_low": 1974.3296824502588,
+    "ns_high": 2040.7413420987834,
+    "iterations": 30,
+    "alloc_bytes": 1185.9771264
+   },
+   "change": -0.03974002530131593,
+   "round_changes": [
+    -0.015352207105978843,
+    -0.06824934414448558,
+    -0.03507199515173498
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "upper_ascii",
+   "expression": "UPPER(s)",
+   "path": "UPPER and LOWER, ASCII fast path (BinaryStringData.toUpperCase)",
+   "base": {
+    "ns": 288.82581488949745,
+    "ns_low": 286.3325982793153,
+    "ns_high": 291.3628318280817,
+    "iterations": 30,
+    "alloc_bytes": 435.54680866666666
+   },
+   "head": {
+    "ns": 202.13898060005081,
+    "ns_low": 199.6614023442496,
+    "ns_high": 204.67881948034284,
+    "iterations": 30,
+    "alloc_bytes": 256.30785165333333
+   },
+   "change": -0.3001353404736774,
+   "round_changes": [
+    -0.2934926457806142,
+    -0.3044092562133539,
+    -0.302476234056235
+   ],
+   "verdict": "faster"
+  },
+  {
+   "name": "upper_non_ascii",
+   "expression": "UPPER(s_utf8)",
+   "path": "UPPER on non-ASCII text: falls back to java.lang.String.toUpperCase",
+   "base": {
+    "ns": 589.4209696415428,
+    "ns_low": 568.8351195718114,
+    "ns_high": 611.5527487135266,
+    "iterations": 30,
+    "alloc_bytes": 602.0241453333334
+   },
+   "head": {
+    "ns": 568.2587564584508,
+    "ns_low": 552.1635440200935,
+    "ns_high": 585.3204720389411,
+    "iterations": 30,
+    "alloc_bytes": 394.72384293333334
+   },
+   "change": -0.03590339379333907,
+   "round_changes": [
+    -0.011823687152335838,
+    -0.05969210428112637,
+    -0.0357800196997049
+   ],
+   "verdict": "unclear"
+  }
+ ]
+}
