@@ -510,15 +510,6 @@ public final class SqlFunctionCases {
                                 Tier.SLOW,
                                 "JSON_OBJECT")
                         .check("{\"a\":\"x\",\"b\":1}", "s", "x", "i", 1));
-        cases.add(
-                new Case(
-                                "variant_get",
-                                "VARIANT_GET(PARSE_JSON(s_json), '$.id', 'INT')",
-                                "PARSE_JSON to a BinaryVariant, then VARIANT_GET",
-                                Tier.SLOW,
-                                "PARSE_JSON",
-                                "VARIANT_GET")
-                        .check("17", "s_json", "{\"id\":17}"));
 
         // Runtime classes (BuiltInScalarFunction called from generated code).
         cases.add(

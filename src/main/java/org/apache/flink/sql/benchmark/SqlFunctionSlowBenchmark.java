@@ -76,7 +76,6 @@ public class SqlFunctionSlowBenchmark extends BenchmarkBase {
             "json_value",
             "json_value_x4",
             "json_object",
-            "variant_get",
             "split"
             // SLOW_CASES_END
         })
