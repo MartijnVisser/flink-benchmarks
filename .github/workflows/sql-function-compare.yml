@@ -1,0 +1,143 @@
+################################################################################
+#  Licensed to the Apache Software Foundation (ASF) under one
+#  or more contributor license agreements.  See the NOTICE file
+#  distributed with this work for additional information
+#  regarding copyright ownership.  The ASF licenses this file
+#  to you under the Apache License, Version 2.0 (the
+#  "License"); you may not use this file except in compliance
+#  with the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+################################################################################
+
+# One-off: the SQL function benchmarks on a released Flink version and on the latest master
+# snapshot, alternating on one runner, published to gh-pages under compare/<version>/.
+name: SQL function benchmarks, release vs master
+
+on:
+  push:
+    branches:
+      - sql-function-vs-2.3
+
+concurrency:
+  group: sql-function-compare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: vars.SQL_FUNCTION_BENCHMARKS == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    env:
+      BASE_VERSION: 2.3.0
+      ROUNDS: 3
+      BENCHMARKS: 'org\.apache\.flink\.sql\.benchmark\.SqlFunction(Slow)?Benchmark'
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: 17
+          distribution: 'temurin'
+
+      - name: Set Maven 3.8.6
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: 3.8.6
+
+      - name: Build the benchmarks against the release and against master
+        run: |
+          mkdir jars
+          mvn -B -ntp package -DskipTests -Dflink.version="$BASE_VERSION"
+          cp target/benchmarks.jar jars/base.jar
+          mvn -B -U -ntp clean package -DskipTests
+          cp target/benchmarks.jar jars/head.jar
+
+      - name: Record Flink and runner metadata
+        id: meta
+        run: |
+          for v in base head; do
+            props=$(unzip -p jars/$v.jar .flink-runtime.version.properties)
+            echo "${v}_commit=$(sed -n 's/^git.commit.id=//p' <<< "$props")"
+            echo "${v}_project_version=$(sed -n 's/^project.version=//p' <<< "$props")"
+          done | tee -a "$GITHUB_OUTPUT"
+          flink_version=$(mvn -B -q help:evaluate -Dexpression=flink.version -DforceStdout)
+          snapshots=$(for f in "$HOME"/.m2/repository/org/apache/flink/*/"$flink_version"/maven-metadata-apache.snapshots.xml; do
+              sed -n 's:.*<timestamp>\(.*\)</timestamp>.*:\1:p;s:.*<buildNumber>\(.*\)</buildNumber>.*:\1:p' "$f" | paste -sd- -
+            done | sort -u)
+          if [ "$(wc -l <<< "$snapshots")" -ne 1 ]; then
+            echo "::error::Flink artifacts come from more than one snapshot: $(tr '\n' ' ' <<< "$snapshots")"
+            exit 1
+          fi
+          {
+            echo "head_snapshot=${flink_version%-SNAPSHOT}-$snapshots"
+            echo "cpu_model=$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)"
+            echo "cpu_count=$(nproc)"
+            echo "jdk=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.runtime.version = //p')"
+          } | tee -a "$GITHUB_OUTPUT"
+
+      - name: Run the benchmarks, alternating the versions
+        run: |
+          java -cp jars/head.jar org.apache.flink.sql.benchmark.SqlFunctionCases > cases.json
+          mkdir results
+          for r in $(seq 1 "$ROUNDS"); do
+            if [ $((r % 2)) -eq 1 ]; then order="base head"; else order="head base"; fi
+            for v in $order; do
+              echo "::group::Round $r, $v"
+              java --add-opens java.base/java.util=ALL-UNNAMED -jar jars/$v.jar \
+                -f 1 -r 1 -w 1 -prof gc -rf json -rff "results/$v-r$r.json" "$BENCHMARKS"
+              echo "::endgroup::"
+            done
+          done
+
+      - name: Upload JMH results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jmh-compare
+          path: |
+            results/
+            cases.json
+          if-no-files-found: ignore
+
+      - name: Compare and publish to gh-pages
+        env:
+          BASE_COMMIT: ${{ steps.meta.outputs.base_commit }}
+          HEAD_COMMIT: ${{ steps.meta.outputs.head_commit }}
+          HEAD_SNAPSHOT: ${{ steps.meta.outputs.head_snapshot }}
+          CPU_MODEL: ${{ steps.meta.outputs.cpu_model }}
+          CPU_COUNT: ${{ steps.meta.outputs.cpu_count }}
+          JDK: ${{ steps.meta.outputs.jdk }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add gh-pages FETCH_HEAD
+          python3 tools/sql-function-benchmarks/compare.py \
+            --results-dir results --cases-json cases.json --out "gh-pages/compare/$BASE_VERSION" \
+            --base-version "$BASE_VERSION" --base-commit "$BASE_COMMIT" \
+            --head-commit "$HEAD_COMMIT" --head-snapshot "$HEAD_SNAPSHOT" \
+            --cpu-model "$CPU_MODEL" --cpu-count "$CPU_COUNT" --jdk "$JDK" --run-url "$RUN_URL" \
+            >> "$GITHUB_STEP_SUMMARY"
+          cd gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "SQL function benchmarks: Flink $BASE_VERSION vs master $HEAD_COMMIT"
+          for i in 1 2 3; do
+            git push origin HEAD:gh-pages && exit 0
+            git pull -q --rebase origin gh-pages
+          done
+          exit 1
