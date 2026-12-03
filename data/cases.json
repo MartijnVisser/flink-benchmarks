@@ -1,0 +1,2381 @@
+[
+ {
+  "expression": "ABS(i)",
+  "functions": [
+   "ABS"
+  ],
+  "name": "ABS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ACOS(d / 1000)",
+  "functions": [
+   "ACOS"
+  ],
+  "name": "ACOS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "AGG_DECIMAL_MINUS(price, qty)",
+  "functions": [
+   "AGG_DECIMAL_MINUS"
+  ],
+  "name": "AGG_DECIMAL_MINUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "AGG_DECIMAL_PLUS(price, qty)",
+  "functions": [
+   "AGG_DECIMAL_PLUS"
+  ],
+  "name": "AGG_DECIMAL_PLUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b AND i > i2",
+  "functions": [
+   "AND"
+  ],
+  "name": "AND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_APPEND(arr, i)",
+  "functions": [
+   "ARRAY_APPEND"
+  ],
+  "name": "ARRAY_APPEND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_CONCAT(arr, arr)",
+  "functions": [
+   "ARRAY_CONCAT"
+  ],
+  "name": "ARRAY_CONCAT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY[i, i2, i3]",
+  "functions": [
+   "ARRAY"
+  ],
+  "name": "ARRAY_CONSTRUCTOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_CONTAINS(arr, i)",
+  "functions": [
+   "ARRAY_CONTAINS"
+  ],
+  "name": "ARRAY_CONTAINS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_DISTINCT(arr)",
+  "functions": [
+   "ARRAY_DISTINCT"
+  ],
+  "name": "ARRAY_DISTINCT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_EXCEPT(arr, ARRAY[1, 2, 3, 4])",
+  "functions": [
+   "ARRAY_EXCEPT"
+  ],
+  "name": "ARRAY_EXCEPT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_INTERSECT(arr, ARRAY[1, 2, 3, 4])",
+  "functions": [
+   "ARRAY_INTERSECT"
+  ],
+  "name": "ARRAY_INTERSECT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_JOIN(arr_s, ',')",
+  "functions": [
+   "ARRAY_JOIN"
+  ],
+  "name": "ARRAY_JOIN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_MAX(arr)",
+  "functions": [
+   "ARRAY_MAX"
+  ],
+  "name": "ARRAY_MAX",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_MIN(arr)",
+  "functions": [
+   "ARRAY_MIN"
+  ],
+  "name": "ARRAY_MIN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_POSITION(arr, i)",
+  "functions": [
+   "ARRAY_POSITION"
+  ],
+  "name": "ARRAY_POSITION",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_PREPEND(arr, i)",
+  "functions": [
+   "ARRAY_PREPEND"
+  ],
+  "name": "ARRAY_PREPEND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_REMOVE(arr, i)",
+  "functions": [
+   "ARRAY_REMOVE"
+  ],
+  "name": "ARRAY_REMOVE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_REVERSE(arr)",
+  "functions": [
+   "ARRAY_REVERSE"
+  ],
+  "name": "ARRAY_REVERSE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_SLICE(arr, 2, 5)",
+  "functions": [
+   "ARRAY_SLICE"
+  ],
+  "name": "ARRAY_SLICE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_SORT(arr)",
+  "functions": [
+   "ARRAY_SORT"
+  ],
+  "name": "ARRAY_SORT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ARRAY_UNION(arr, ARRAY[1, 2, 3, 4])",
+  "functions": [
+   "ARRAY_UNION"
+  ],
+  "name": "ARRAY_UNION",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ASCII(s)",
+  "functions": [
+   "ASCII"
+  ],
+  "name": "ASCII",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ASIN(d / 1000)",
+  "functions": [
+   "ASIN"
+  ],
+  "name": "ASIN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ATAN(d)",
+  "functions": [
+   "ATAN"
+  ],
+  "name": "ATAN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ATAN2(d, i)",
+  "functions": [
+   "ATAN2"
+  ],
+  "name": "ATAN2",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i BETWEEN i2 AND i3",
+  "functions": [
+   "BETWEEN"
+  ],
+  "name": "BETWEEN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BIN(l)",
+  "functions": [
+   "BIN"
+  ],
+  "name": "BIN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_AND(BITMAP_BUILD(arr), BITMAP_BUILD(ARRAY[1, 2, 3, 4]))",
+  "functions": [
+   "BITMAP_AND"
+  ],
+  "name": "BITMAP_AND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_ANDNOT(BITMAP_BUILD(arr), BITMAP_BUILD(ARRAY[1, 2, 3, 4]))",
+  "functions": [
+   "BITMAP_ANDNOT"
+  ],
+  "name": "BITMAP_ANDNOT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_BUILD(arr)",
+  "functions": [
+   "BITMAP_BUILD"
+  ],
+  "name": "BITMAP_BUILD",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_CARDINALITY(BITMAP_BUILD(arr))",
+  "functions": [
+   "BITMAP_CARDINALITY"
+  ],
+  "name": "BITMAP_CARDINALITY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_FROM_BYTES(BITMAP_TO_BYTES(BITMAP_BUILD(arr)))",
+  "functions": [
+   "BITMAP_FROM_BYTES"
+  ],
+  "name": "BITMAP_FROM_BYTES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_OR(BITMAP_BUILD(arr), BITMAP_BUILD(ARRAY[1, 2, 3, 4]))",
+  "functions": [
+   "BITMAP_OR"
+  ],
+  "name": "BITMAP_OR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_TO_ARRAY(BITMAP_BUILD(arr))",
+  "functions": [
+   "BITMAP_TO_ARRAY"
+  ],
+  "name": "BITMAP_TO_ARRAY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_TO_BYTES(BITMAP_BUILD(arr))",
+  "functions": [
+   "BITMAP_TO_BYTES"
+  ],
+  "name": "BITMAP_TO_BYTES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_TO_STRING(BITMAP_BUILD(arr))",
+  "functions": [
+   "BITMAP_TO_STRING"
+  ],
+  "name": "BITMAP_TO_STRING",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BITMAP_XOR(BITMAP_BUILD(arr), BITMAP_BUILD(ARRAY[1, 2, 3, 4]))",
+  "functions": [
+   "BITMAP_XOR"
+  ],
+  "name": "BITMAP_XOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "BTRIM(s)",
+  "functions": [
+   "BTRIM"
+  ],
+  "name": "BTRIM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CARDINALITY(arr)",
+  "functions": [
+   "CARDINALITY"
+  ],
+  "name": "CARDINALITY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CASE WHEN i < 0 THEN 'neg' WHEN i < 1000 THEN 'small' ELSE 'big' END",
+  "functions": [
+   "IFTHENELSE"
+  ],
+  "name": "CASE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CAST(s_int AS INT)",
+  "functions": [
+   "CAST"
+  ],
+  "name": "CAST",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CEIL(d)",
+  "functions": [
+   "CEIL"
+  ],
+  "name": "CEIL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CHARACTER_LENGTH(s_utf8)",
+  "functions": [],
+  "name": "CHARACTER_LENGTH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CHAR_LENGTH(s_utf8)",
+  "functions": [
+   "CHARLENGTH"
+  ],
+  "name": "CHAR_LENGTH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CHR(ABS(i))",
+  "functions": [
+   "CHR"
+  ],
+  "name": "CHR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "COALESCE(s_n, s)",
+  "functions": [
+   "COALESCE"
+  ],
+  "name": "COALESCE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CONCAT(s, '-', s2)",
+  "functions": [
+   "CONCAT"
+  ],
+  "name": "CONCAT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s || s2",
+  "functions": [],
+  "name": "CONCAT_OPERATOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CONCAT_WS('-', s, s2)",
+  "functions": [
+   "CONCAT_WS"
+  ],
+  "name": "CONCAT_WS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CONVERT_TZ(s_ts, 'UTC', 'Asia/Shanghai')",
+  "functions": [
+   "CONVERTTZ"
+  ],
+  "name": "CONVERT_TZ",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "COS(d)",
+  "functions": [
+   "COS"
+  ],
+  "name": "COS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "COSH(d / 1000)",
+  "functions": [
+   "COSH"
+  ],
+  "name": "COSH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "COT(d)",
+  "functions": [
+   "COT"
+  ],
+  "name": "COT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DATE_FORMAT(ts, 'yyyy-MM-dd HH:mm:ss')",
+  "functions": [
+   "DATEFORMAT"
+  ],
+  "name": "DATE_FORMAT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DAYOFMONTH(ts)",
+  "functions": [],
+  "name": "DAYOFMONTH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DAYOFWEEK(ts)",
+  "functions": [],
+  "name": "DAYOFWEEK",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DAYOFYEAR(ts)",
+  "functions": [],
+  "name": "DAYOFYEAR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DECODE(bin, 'UTF-8')",
+  "functions": [
+   "DECODE"
+  ],
+  "name": "DECODE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "DEGREES(d)",
+  "functions": [
+   "DEGREES"
+  ],
+  "name": "DEGREES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i / 7",
+  "functions": [
+   "DIVIDE"
+  ],
+  "name": "DIVIDE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ELEMENT(ARRAY[i])",
+  "functions": [
+   "ELEMENT"
+  ],
+  "name": "ELEMENT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ELT(2, s, s2, s_utf8)",
+  "functions": [
+   "ELT"
+  ],
+  "name": "ELT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ENCODE(s, 'UTF-8')",
+  "functions": [
+   "ENCODE"
+  ],
+  "name": "ENCODE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ENDSWITH(s, 'yz')",
+  "functions": [
+   "ENDSWITH"
+  ],
+  "name": "ENDSWITH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i = i2",
+  "functions": [
+   "EQUALS"
+  ],
+  "name": "EQUALS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "EXP(d)",
+  "functions": [
+   "EXP"
+  ],
+  "name": "EXP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "EXTRACT(DAY FROM ts)",
+  "functions": [
+   "EXTRACT"
+  ],
+  "name": "EXTRACT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "(MAP_ENTRIES(m)[1]).`value`",
+  "functions": [
+   "GET"
+  ],
+  "name": "FIELD_ACCESS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "FLOOR(d)",
+  "functions": [
+   "FLOOR"
+  ],
+  "name": "FLOOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "FROM_BASE64(s_b64)",
+  "functions": [
+   "FROMBASE64"
+  ],
+  "name": "FROM_BASE64",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "FROM_UNIXTIME(l)",
+  "functions": [
+   "FROMUNIXTIME"
+  ],
+  "name": "FROM_UNIXTIME",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i > i2",
+  "functions": [
+   "GREATERTHAN"
+  ],
+  "name": "GREATER_THAN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i >= i2",
+  "functions": [
+   "GREATERTHANOREQUAL"
+  ],
+  "name": "GREATER_THAN_OR_EQUAL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "GREATEST(i, i2, i3)",
+  "functions": [
+   "GREATEST"
+  ],
+  "name": "GREATEST",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "HASH_CODE(s)",
+  "functions": [],
+  "name": "HASH_CODE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "HEX(s)",
+  "functions": [
+   "HEX"
+  ],
+  "name": "HEX",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "HIVE_AGG_DECIMAL_PLUS(price, qty)",
+  "functions": [
+   "HIVE_AGG_DECIMAL_PLUS"
+  ],
+  "name": "HIVE_AGG_DECIMAL_PLUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "HOUR(ts)",
+  "functions": [],
+  "name": "HOUR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IF(b, s, s2)",
+  "functions": [],
+  "name": "IF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IFNULL(s_n, s)",
+  "functions": [
+   "IFNULL"
+  ],
+  "name": "IFNULL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i IN (1, 2, 3, 5, 8, 13, 21, 34)",
+  "functions": [
+   "IN"
+  ],
+  "name": "IN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "INET_ATON(s_ip)",
+  "functions": [
+   "INET_ATON"
+  ],
+  "name": "INET_ATON",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "INET_NTOA(l)",
+  "functions": [
+   "INET_NTOA"
+  ],
+  "name": "INET_NTOA",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "INITCAP(s)",
+  "functions": [
+   "INITCAP"
+  ],
+  "name": "INITCAP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "INSTR(s, 'a')",
+  "functions": [
+   "INSTR"
+  ],
+  "name": "INSTR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_ALPHA(s)",
+  "functions": [],
+  "name": "IS_ALPHA",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_DECIMAL(s_dec)",
+  "functions": [],
+  "name": "IS_DECIMAL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_DIGIT(s_int)",
+  "functions": [],
+  "name": "IS_DIGIT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s_n IS DISTINCT FROM s",
+  "functions": [],
+  "name": "IS_DISTINCT_FROM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b IS FALSE",
+  "functions": [
+   "ISFALSE"
+  ],
+  "name": "IS_FALSE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s_json IS JSON",
+  "functions": [
+   "IS_JSON"
+  ],
+  "name": "IS_JSON",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_NAN(d)",
+  "functions": [
+   "IS_NAN"
+  ],
+  "name": "IS_NAN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s_n IS NOT DISTINCT FROM s",
+  "functions": [],
+  "name": "IS_NOT_DISTINCT_FROM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b IS NOT FALSE",
+  "functions": [
+   "ISNOTFALSE"
+  ],
+  "name": "IS_NOT_FALSE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s_n IS NOT NULL",
+  "functions": [
+   "ISNOTNULL"
+  ],
+  "name": "IS_NOT_NULL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b IS NOT TRUE",
+  "functions": [
+   "ISNOTTRUE"
+  ],
+  "name": "IS_NOT_TRUE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "(s_n = s) IS NOT UNKNOWN",
+  "functions": [],
+  "name": "IS_NOT_UNKNOWN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s_n IS NULL",
+  "functions": [
+   "ISNULL"
+  ],
+  "name": "IS_NULL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b IS TRUE",
+  "functions": [
+   "ISTRUE"
+  ],
+  "name": "IS_TRUE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "(s_n = s) IS UNKNOWN",
+  "functions": [],
+  "name": "IS_UNKNOWN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_VALID_UTF8(bin)",
+  "functions": [
+   "IS_VALID_UTF8"
+  ],
+  "name": "IS_VALID_UTF8",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "IS_VALID_VARIANT(PARSE_JSON(s_json))",
+  "functions": [
+   "IS_VALID_VARIANT"
+  ],
+  "name": "IS_VALID_VARIANT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "arr[3]",
+  "functions": [
+   "AT"
+  ],
+  "name": "ITEM_ARRAY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "m['k3']",
+  "functions": [],
+  "name": "ITEM_MAP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_ARRAY(JSON(s_json))",
+  "functions": [
+   "JSON"
+  ],
+  "name": "JSON",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_ARRAY(s, i)",
+  "functions": [
+   "JSON_ARRAY"
+  ],
+  "name": "JSON_ARRAY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_EXISTS(s_json, '$.address.city')",
+  "functions": [
+   "JSON_EXISTS"
+  ],
+  "name": "JSON_EXISTS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_LENGTH(s_json)",
+  "functions": [
+   "JSON_LENGTH"
+  ],
+  "name": "JSON_LENGTH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_OBJECT(KEY 'a' VALUE s, KEY 'b' VALUE i)",
+  "functions": [
+   "JSON_OBJECT"
+  ],
+  "name": "JSON_OBJECT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_QUERY(s_json, '$.tags')",
+  "functions": [
+   "JSON_QUERY"
+  ],
+  "name": "JSON_QUERY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_QUOTE(s)",
+  "functions": [
+   "JSON_QUOTE"
+  ],
+  "name": "JSON_QUOTE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_STRING(s)",
+  "functions": [
+   "JSON_STRING"
+  ],
+  "name": "JSON_STRING",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_TYPE(s_json)",
+  "functions": [
+   "JSON_TYPE"
+  ],
+  "name": "JSON_TYPE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_UNQUOTE(JSON_QUERY(s_json, '$.name'))",
+  "functions": [
+   "JSON_UNQUOTE"
+  ],
+  "name": "JSON_UNQUOTE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_VALUE(s_json, '$.name')",
+  "functions": [
+   "JSON_VALUE"
+  ],
+  "name": "JSON_VALUE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LEAST(i, i2, i3)",
+  "functions": [
+   "LEAST"
+  ],
+  "name": "LEAST",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LEFT(s, 5)",
+  "functions": [
+   "LEFT"
+  ],
+  "name": "LEFT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i < i2",
+  "functions": [
+   "LESSTHAN"
+  ],
+  "name": "LESS_THAN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i <= i2",
+  "functions": [
+   "LESSTHANOREQUAL"
+  ],
+  "name": "LESS_THAN_OR_EQUAL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s LIKE '%ab%'",
+  "functions": [
+   "LIKE"
+  ],
+  "name": "LIKE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s LIKE s_pat",
+  "functions": [],
+  "name": "LIKE_COLUMN_PATTERN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LN(d)",
+  "functions": [
+   "LN"
+  ],
+  "name": "LN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LOCATE('a', s)",
+  "functions": [
+   "LOCATE"
+  ],
+  "name": "LOCATE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LOG(2, d)",
+  "functions": [
+   "LOG"
+  ],
+  "name": "LOG",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LOG10(d)",
+  "functions": [
+   "LOG10"
+  ],
+  "name": "LOG10",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LOG2(d)",
+  "functions": [
+   "LOG2"
+  ],
+  "name": "LOG2",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LOWER(s)",
+  "functions": [
+   "LOWER",
+   "LOWERCASE"
+  ],
+  "name": "LOWER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LPAD(s, 30, '*')",
+  "functions": [
+   "LPAD"
+  ],
+  "name": "LPAD",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "LTRIM(s)",
+  "functions": [
+   "LTRIM"
+  ],
+  "name": "LTRIM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAKE_VALID_UTF8(bin)",
+  "functions": [
+   "MAKE_VALID_UTF8"
+  ],
+  "name": "MAKE_VALID_UTF8",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP['a', i, 'b', i2]",
+  "functions": [
+   "MAP"
+  ],
+  "name": "MAP_CONSTRUCTOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_CONTAINS_KEY(m, 'k3')",
+  "functions": [
+   "MAP_CONTAINS_KEY"
+  ],
+  "name": "MAP_CONTAINS_KEY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_ENTRIES(m)",
+  "functions": [
+   "MAP_ENTRIES"
+  ],
+  "name": "MAP_ENTRIES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_FROM_ARRAYS(arr_s, arr)",
+  "functions": [
+   "MAP_FROM_ARRAYS"
+  ],
+  "name": "MAP_FROM_ARRAYS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_FROM_ENTRIES(ARRAY[ROW(s, i), ROW(s2, i2)])",
+  "functions": [
+   "MAP_FROM_ENTRIES"
+  ],
+  "name": "MAP_FROM_ENTRIES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_KEYS(m)",
+  "functions": [
+   "MAP_KEYS"
+  ],
+  "name": "MAP_KEYS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_UNION(m, MAP['k0', i])",
+  "functions": [
+   "MAP_UNION"
+  ],
+  "name": "MAP_UNION",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MAP_VALUES(m)",
+  "functions": [
+   "MAP_VALUES"
+  ],
+  "name": "MAP_VALUES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MD5(s)",
+  "functions": [
+   "MD5"
+  ],
+  "name": "MD5",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i - i2",
+  "functions": [
+   "MINUS"
+  ],
+  "name": "MINUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MINUTE(ts)",
+  "functions": [],
+  "name": "MINUTE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MOD(i, 7)",
+  "functions": [
+   "MOD"
+  ],
+  "name": "MOD",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "MONTH(ts)",
+  "functions": [],
+  "name": "MONTH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "NOT b",
+  "functions": [
+   "NOT"
+  ],
+  "name": "NOT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i NOT BETWEEN i2 AND i3",
+  "functions": [
+   "NOTBETWEEN"
+  ],
+  "name": "NOT_BETWEEN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i <> i2",
+  "functions": [
+   "NOTEQUALS"
+  ],
+  "name": "NOT_EQUALS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i NOT IN (1, 2, 3, 5, 8, 13, 21, 34)",
+  "functions": [],
+  "name": "NOT_IN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s NOT LIKE '%ab%'",
+  "functions": [],
+  "name": "NOT_LIKE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s NOT SIMILAR TO '[a-z]+%'",
+  "functions": [],
+  "name": "NOT_SIMILAR_TO",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "NULLIF(i, i2)",
+  "functions": [],
+  "name": "NULLIF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "OBJECT_OF('com.example.Bench', 'a', i, 'b', s)",
+  "functions": [
+   "OBJECT_OF"
+  ],
+  "name": "OBJECT_OF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "OBJECT_UPDATE(OBJECT_OF('com.example.Bench', 'a', i, 'b', s), 'b', s2)",
+  "functions": [
+   "OBJECT_UPDATE"
+  ],
+  "name": "OBJECT_UPDATE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "b OR i > i2",
+  "functions": [
+   "OR"
+  ],
+  "name": "OR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "(ts, ts2) OVERLAPS (ts2, INTERVAL '1' HOUR)",
+  "functions": [
+   "TEMPORALOVERLAPS"
+  ],
+  "name": "OVERLAPS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "OVERLAY(s PLACING 'xyz' FROM 3 FOR 2)",
+  "functions": [
+   "OVERLAY"
+  ],
+  "name": "OVERLAY",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "PARSE_JSON(s_json)",
+  "functions": [
+   "PARSE_JSON"
+  ],
+  "name": "PARSE_JSON",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "PARSE_URL(s_url, 'HOST')",
+  "functions": [
+   "PARSEURL"
+  ],
+  "name": "PARSE_URL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "PARSE_XML(s_xml)",
+  "functions": [
+   "PARSE_XML"
+  ],
+  "name": "PARSE_XML",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i % 7",
+  "functions": [],
+  "name": "PERCENT_REMAINDER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i + i2",
+  "functions": [
+   "PLUS"
+  ],
+  "name": "PLUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "POSITION('a' IN s)",
+  "functions": [
+   "POSITION"
+  ],
+  "name": "POSITION",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "POWER(d, 2)",
+  "functions": [
+   "POWER"
+  ],
+  "name": "POWER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "PRINTF('%s-%d', s, i)",
+  "functions": [
+   "PRINTF"
+  ],
+  "name": "PRINTF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "QUARTER(ts)",
+  "functions": [],
+  "name": "QUARTER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RADIANS(d)",
+  "functions": [
+   "RADIANS"
+  ],
+  "name": "RADIANS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RAND(i)",
+  "functions": [
+   "RAND"
+  ],
+  "name": "RAND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RAND_INTEGER(i, 100)",
+  "functions": [
+   "RANDINTEGER"
+  ],
+  "name": "RAND_INTEGER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP(s, '[0-9]+')",
+  "functions": [
+   "REGEXP"
+  ],
+  "name": "REGEXP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_COUNT(s, '[0-9]')",
+  "functions": [
+   "REGEXP_COUNT"
+  ],
+  "name": "REGEXP_COUNT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_EXTRACT(s_csv, '([a-z]+)-(\\d+)', 2)",
+  "functions": [
+   "REGEXP_EXTRACT"
+  ],
+  "name": "REGEXP_EXTRACT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_EXTRACT_ALL(s_csv, '([a-z]+)-(\\d+)', 1)",
+  "functions": [
+   "REGEXP_EXTRACT_ALL"
+  ],
+  "name": "REGEXP_EXTRACT_ALL",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_INSTR(s, '[0-9]+')",
+  "functions": [
+   "REGEXP_INSTR"
+  ],
+  "name": "REGEXP_INSTR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_REPLACE(s, '[0-9]', '#')",
+  "functions": [
+   "REGEXP_REPLACE"
+  ],
+  "name": "REGEXP_REPLACE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_SUBSTR(s, '[0-9]+')",
+  "functions": [
+   "REGEXP_SUBSTR"
+  ],
+  "name": "REGEXP_SUBSTR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REPEAT(s, 3)",
+  "functions": [
+   "REPEAT"
+  ],
+  "name": "REPEAT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REPLACE(s, 'a', 'xy')",
+  "functions": [
+   "REPLACE"
+  ],
+  "name": "REPLACE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REVERSE(s)",
+  "functions": [
+   "REVERSE"
+  ],
+  "name": "REVERSE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RIGHT(s, 5)",
+  "functions": [
+   "RIGHT"
+  ],
+  "name": "RIGHT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ROUND(d, 2)",
+  "functions": [
+   "ROUND"
+  ],
+  "name": "ROUND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "ROW(i, s)",
+  "functions": [
+   "ROW"
+  ],
+  "name": "ROW_CONSTRUCTOR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RPAD(s, 30, '*')",
+  "functions": [
+   "RPAD"
+  ],
+  "name": "RPAD",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "RTRIM(s)",
+  "functions": [
+   "RTRIM"
+  ],
+  "name": "RTRIM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SECOND(ts)",
+  "functions": [],
+  "name": "SECOND",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA1(s)",
+  "functions": [
+   "SHA1"
+  ],
+  "name": "SHA1",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA2(s, 256)",
+  "functions": [
+   "SHA2"
+  ],
+  "name": "SHA2",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA224(s)",
+  "functions": [
+   "SHA224"
+  ],
+  "name": "SHA224",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA256(s)",
+  "functions": [
+   "SHA256"
+  ],
+  "name": "SHA256",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA384(s)",
+  "functions": [
+   "SHA384"
+  ],
+  "name": "SHA384",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA512(s)",
+  "functions": [
+   "SHA512"
+  ],
+  "name": "SHA512",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SIGN(i)",
+  "functions": [
+   "SIGN"
+  ],
+  "name": "SIGN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s SIMILAR TO '[a-z]+%'",
+  "functions": [
+   "SIMILAR"
+  ],
+  "name": "SIMILAR_TO",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SIN(d)",
+  "functions": [
+   "SIN"
+  ],
+  "name": "SIN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SINH(d / 1000)",
+  "functions": [
+   "SINH"
+  ],
+  "name": "SINH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SPLIT(s_csv, ',')",
+  "functions": [
+   "SPLIT"
+  ],
+  "name": "SPLIT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SPLIT_INDEX(s_csv, ',', 2)",
+  "functions": [
+   "SPLITINDEX"
+  ],
+  "name": "SPLIT_INDEX",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SQRT(d)",
+  "functions": [
+   "SQRT"
+  ],
+  "name": "SQRT",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "STARTSWITH(s, 'ab')",
+  "functions": [
+   "STARTSWITH"
+  ],
+  "name": "STARTSWITH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "STR_TO_MAP(s_csv, ',', '-')",
+  "functions": [
+   "STRTOMAP"
+  ],
+  "name": "STR_TO_MAP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SUBSTR(s, 2, 5)",
+  "functions": [
+   "SUBSTR"
+  ],
+  "name": "SUBSTR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SUBSTRING(s FROM 2 FOR 5)",
+  "functions": [
+   "SUBSTRING"
+  ],
+  "name": "SUBSTRING",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TAN(d)",
+  "functions": [
+   "TAN"
+  ],
+  "name": "TAN",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TANH(d)",
+  "functions": [
+   "TANH"
+  ],
+  "name": "TANH",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "i * i2",
+  "functions": [
+   "TIMES"
+  ],
+  "name": "TIMES",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TIMESTAMPADD(MINUTE, i, ts)",
+  "functions": [],
+  "name": "TIMESTAMPADD",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TIMESTAMPDIFF(MINUTE, ts, ts2)",
+  "functions": [
+   "TIMESTAMPDIFF"
+  ],
+  "name": "TIMESTAMPDIFF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TO_BASE64(s)",
+  "functions": [
+   "TOBASE64"
+  ],
+  "name": "TO_BASE64",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TO_DATE(s_date)",
+  "functions": [
+   "TODATE"
+  ],
+  "name": "TO_DATE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TO_TIMESTAMP(s_ts)",
+  "functions": [
+   "TOTIMESTAMP"
+  ],
+  "name": "TO_TIMESTAMP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TO_TIMESTAMP_LTZ(l, 0)",
+  "functions": [
+   "TO_TIMESTAMP_LTZ"
+  ],
+  "name": "TO_TIMESTAMP_LTZ",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRANSLATE(s, 'abc', 'xyz')",
+  "functions": [
+   "TRANSLATE3"
+  ],
+  "name": "TRANSLATE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRIM(s)",
+  "functions": [
+   "TRIM"
+  ],
+  "name": "TRIM",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRUNCATE(d, 2)",
+  "functions": [
+   "TRUNCATE"
+  ],
+  "name": "TRUNCATE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRY_CAST(s AS INT)",
+  "functions": [
+   "TRY_CAST"
+  ],
+  "name": "TRY_CAST",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRY_PARSE_JSON(s_json)",
+  "functions": [
+   "TRY_PARSE_JSON"
+  ],
+  "name": "TRY_PARSE_JSON",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRY_PARSE_XML(s_xml)",
+  "functions": [
+   "TRY_PARSE_XML"
+  ],
+  "name": "TRY_PARSE_XML",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRY_VARIANT_GET(PARSE_JSON(s_json), '$.id', 'INT')",
+  "functions": [
+   "TRY_VARIANT_GET"
+  ],
+  "name": "TRY_VARIANT_GET",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TYPEOF(s)",
+  "functions": [
+   "TYPEOF"
+  ],
+  "name": "TYPEOF",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "-i",
+  "functions": [
+   "MINUSPREFIX"
+  ],
+  "name": "UNARY_MINUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "+i",
+  "functions": [],
+  "name": "UNARY_PLUS",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "UNHEX(s_hex)",
+  "functions": [
+   "UNHEX"
+  ],
+  "name": "UNHEX",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "UNIX_TIMESTAMP(s_ts)",
+  "functions": [
+   "UNIXTIMESTAMP"
+  ],
+  "name": "UNIX_TIMESTAMP",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "UPPER(s)",
+  "functions": [
+   "UPPER",
+   "UPPERCASE"
+  ],
+  "name": "UPPER",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "URL_DECODE(s_url)",
+  "functions": [
+   "URL_DECODE"
+  ],
+  "name": "URL_DECODE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "URL_ENCODE(s_url)",
+  "functions": [
+   "URL_ENCODE"
+  ],
+  "name": "URL_ENCODE",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "VARIANT_GET(PARSE_JSON(s_json), '$.id', 'INT')",
+  "functions": [
+   "VARIANT_GET"
+  ],
+  "name": "VARIANT_GET",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "WEEK(ts)",
+  "functions": [],
+  "name": "WEEK",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "XML_STRING(PARSE_XML(s_xml))",
+  "functions": [
+   "XML_STRING"
+  ],
+  "name": "XML_STRING",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "YEAR(ts)",
+  "functions": [],
+  "name": "YEAR",
+  "path": "Full matrix",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "price * qty + price",
+  "functions": [
+   "PLUS",
+   "TIMES"
+  ],
+  "name": "arith_decimal",
+  "path": "DECIMAL arithmetic (DecimalDataUtils)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "i * 3 + i2 - i3 % 7",
+  "functions": [
+   "MINUS",
+   "MOD",
+   "PLUS",
+   "TIMES"
+  ],
+  "name": "arith_int",
+  "path": "Inline primitive arithmetic (ScalarOperatorGens)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "CARDINALITY(ARRAY[i, i2, i3]) + ARRAY[i, i2, i3][2]",
+  "functions": [
+   "ARRAY",
+   "AT",
+   "CARDINALITY"
+  ],
+  "name": "array_constructor",
+  "path": "ARRAY constructor written per row, element access, CARDINALITY",
+  "tier": "FAST"
+ },
+ {
+  "expression": "ARRAY_CONTAINS(arr, i)",
+  "functions": [
+   "ARRAY_CONTAINS"
+  ],
+  "name": "array_contains",
+  "path": "Array functions with a generated element comparison (ARRAY_CONTAINS, ARRAY_POSITION, ...)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "s",
+  "functions": [],
+  "name": "baseline",
+  "path": "No function: the column is copied to the output row",
+  "tier": "FAST"
+ },
+ {
+  "expression": "CASE WHEN i < -900000 THEN 'b00' WHEN i < -800000 THEN 'b01' WHEN i < -700000 THEN 'b02' WHEN i < -600000 THEN 'b03' WHEN i < -500000 THEN 'b04' WHEN i < -400000 THEN 'b05' WHEN i < -300000 THEN 'b06' WHEN i < -200000 THEN 'b07' WHEN i < -100000 THEN 'b08' WHEN i < 0 THEN 'b09' WHEN i < 100000 THEN 'b10' WHEN i < 200000 THEN 'b11' WHEN i < 300000 THEN 'b12' WHEN i < 400000 THEN 'b13' WHEN i < 500000 THEN 'b14' WHEN i < 600000 THEN 'b15' WHEN i < 700000 THEN 'b16' WHEN i < 800000 THEN 'b17' WHEN i < 900000 THEN 'b18' ELSE 'b19' END",
+  "functions": [
+   "IFTHENELSE"
+  ],
+  "name": "case_chain",
+  "path": "CASE with 20 branches",
+  "tier": "FAST"
+ },
+ {
+  "expression": "CAST(s_int AS INT)",
+  "functions": [
+   "CAST"
+  ],
+  "name": "cast_string_to_int",
+  "path": "StringToNumericPrimitiveCastRule (BinaryStringDataUtil.toInt)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "CAST(s_ts AS TIMESTAMP(3))",
+  "functions": [
+   "CAST"
+  ],
+  "name": "cast_string_to_timestamp",
+  "path": "StringToTimestampCastRule (BinaryStringDataUtil.toTimestamp)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "COALESCE(s_n, s)",
+  "functions": [
+   "COALESCE",
+   "IFNULL"
+  ],
+  "name": "coalesce",
+  "path": "COALESCE and IFNULL (generateCoalesce); s_n is 20% NULL",
+  "tier": "FAST"
+ },
+ {
+  "expression": "s = s2 OR s < s2",
+  "functions": [
+   "EQUALS",
+   "LESSTHAN",
+   "OR"
+  ],
+  "name": "compare_string",
+  "path": "STRING comparison (BinaryStringData.equals/compareTo)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "CONCAT(s, '-', s2)",
+  "functions": [
+   "CONCAT",
+   "CONCAT_WS"
+  ],
+  "name": "concat_function",
+  "path": "CONCAT and CONCAT_WS on bytes (BinaryStringDataUtil.concat)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "s || s2",
+  "functions": [],
+  "name": "concat_operator",
+  "path": "The || operator: decodes to java.lang.String and re-encodes (StringCallGen)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "DATE_FORMAT(ts, 'yyyy-MM-dd HH:mm:ss')",
+  "functions": [],
+  "name": "date_format",
+  "path": "DATE_FORMAT on TIMESTAMP (DateTimeUtils.formatTimestamp, cached formatter)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "YEAR(ts) + MONTH(ts) + DAYOFMONTH(ts)",
+  "functions": [
+   "EXTRACT"
+  ],
+  "name": "extract_date_unit",
+  "path": "YEAR, MONTH, DAYOFMONTH and other date units (DateTimeUtils.extractFromDate)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "HOUR(ts) * 60 + MINUTE(ts)",
+  "functions": [
+   "EXTRACT"
+  ],
+  "name": "extract_time_unit",
+  "path": "EXTRACT of time units, inline (ExtractCallGen)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "GREATEST(i, i2, i3)",
+  "functions": [
+   "GREATEST",
+   "LEAST"
+  ],
+  "name": "greatest",
+  "path": "GREATEST and LEAST (generateGreatestLeast)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "i IN (1, 5, 42, 77, 1000, 4096, 9999, 31337)",
+  "functions": [
+   "IN"
+  ],
+  "name": "in_list",
+  "path": "IN over literals: Sarg to SearchOperatorGen, reusable hash set",
+  "tier": "FAST"
+ },
+ {
+  "expression": "JSON_OBJECT(KEY 'a' VALUE s, KEY 'b' VALUE i)",
+  "functions": [
+   "JSON_OBJECT"
+  ],
+  "name": "json_object",
+  "path": "JSON_OBJECT and JSON_ARRAY construction (SqlJsonUtils.serializeJson)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "JSON_VALUE(s_json, '$.address.city')",
+  "functions": [
+   "JSON_VALUE"
+  ],
+  "name": "json_value",
+  "path": "JSON_VALUE and JSON_QUERY (SqlJsonUtils, one parse per input per record)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "CONCAT(JSON_VALUE(s_json, '$.name'), JSON_VALUE(s_json, '$.address.city'), JSON_VALUE(s_json, '$.address.zip'), JSON_VALUE(s_json, '$.id'))",
+  "functions": [
+   "JSON_VALUE"
+  ],
+  "name": "json_value_x4",
+  "path": "Four JSON_VALUE calls on one column: the parse is shared (JsonParseReuse)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s LIKE s_pat",
+  "functions": [
+   "LIKE"
+  ],
+  "name": "like_column_pattern",
+  "path": "LIKE with a column pattern: compiles a regex per row (SqlLikeUtils.like)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s LIKE '%es%'",
+  "functions": [
+   "LIKE"
+  ],
+  "name": "like_literal",
+  "path": "LIKE with a literal pattern: inlined contains check (LikeCallGen)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "m['k3']",
+  "functions": [
+   "AT"
+  ],
+  "name": "map_get",
+  "path": "MAP element access (generateMapGet, linear key scan)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "LN(d) + SIN(d) + SQRT(d)",
+  "functions": [
+   "LN",
+   "SIN",
+   "SQRT"
+  ],
+  "name": "math_double",
+  "path": "java.lang.Math calls; SQRT is rewritten to POWER(d, 0.5 DECIMAL)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "PARSE_URL(s_url, 'HOST')",
+  "functions": [],
+  "name": "parse_url",
+  "path": "PARSE_URL; every row has a different URL, so the 64-entry URL cache misses",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_COUNT(s_csv, '[0-9]+')",
+  "functions": [
+   "REGEXP_COUNT"
+  ],
+  "name": "regexp_count",
+  "path": "REGEXP_COUNT, REGEXP_INSTR, REGEXP_SUBSTR, REGEXP_EXTRACT_ALL: runtime class, pattern from the thread-local cache",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REGEXP_EXTRACT(s_csv, '([a-z]+)-(\\d+)', 2)",
+  "functions": [
+   "REGEXP_EXTRACT"
+  ],
+  "name": "regexp_extract",
+  "path": "REGEXP, REGEXP_EXTRACT, REGEXP_REPLACE: literal pattern compiled once at codegen",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "REPLACE(s, 'a', 'xy')",
+  "functions": [
+   "REPLACE"
+  ],
+  "name": "replace",
+  "path": "Helpers that decode to java.lang.String: REPLACE, LPAD, RPAD, REPEAT, OVERLAY, INITCAP",
+  "tier": "FAST"
+ },
+ {
+  "expression": "ROUND(d, 2)",
+  "functions": [
+   "ROUND",
+   "TRUNCATE"
+  ],
+  "name": "round_double",
+  "path": "ROUND and TRUNCATE on DOUBLE (SqlFunctionUtils.sround, BigDecimal per row)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SHA256(s)",
+  "functions": [
+   "SHA256"
+  ],
+  "name": "sha256",
+  "path": "MD5 and SHA* with a reusable MessageDigest",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "s SIMILAR TO 'This (is)? a (test)+ Strin_*'",
+  "functions": [
+   "SIMILAR"
+  ],
+  "name": "similar_to",
+  "path": "SIMILAR TO: translates and compiles the regex on every call",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "SPLIT(s_csv, ',')",
+  "functions": [
+   "SPLIT"
+  ],
+  "name": "split",
+  "path": "SPLIT to ARRAY<STRING> (BinaryStringDataUtil.splitByWholeSeparatorPreserveAllTokens)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "STARTSWITH(s, 'ab')",
+  "functions": [
+   "STARTSWITH"
+  ],
+  "name": "startswith",
+  "path": "Runtime-class call with a trivial body: the bridging cost of every such function",
+  "tier": "FAST"
+ },
+ {
+  "expression": "SUBSTRING(s_utf8, 2, 5)",
+  "functions": [
+   "SUBSTR",
+   "SUBSTRING"
+  ],
+  "name": "substring_utf8",
+  "path": "SUBSTRING, SUBSTR, LEFT, RIGHT (BinaryStringDataUtil.substringSQL), on non-ASCII text",
+  "tier": "FAST"
+ },
+ {
+  "expression": "TIMESTAMPDIFF(MONTH, ts, ts2)",
+  "functions": [],
+  "name": "timestampdiff_month",
+  "path": "Temporal arithmetic after the Calcite rewrite (DateTimeUtils.subtractMonths)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TO_TIMESTAMP(s_ts, 'yyyy-MM-dd HH:mm:ss')",
+  "functions": [],
+  "name": "to_timestamp",
+  "path": "TO_TIMESTAMP, TO_DATE, UNIX_TIMESTAMP(string) parsing (DateTimeUtils.parseTimestampData)",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "TRIM(s)",
+  "functions": [
+   "BTRIM",
+   "TRIM"
+  ],
+  "name": "trim",
+  "path": "TRIM, LTRIM, RTRIM, BTRIM (BinaryStringDataUtil.trim)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "TRY_CAST(s AS INT)",
+  "functions": [
+   "TRY_CAST"
+  ],
+  "name": "try_cast_failing",
+  "path": "TRY_CAST on values that never parse: the cast rule plus a caught exception per row",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "UPPER(s)",
+  "functions": [
+   "UPPER",
+   "UPPERCASE"
+  ],
+  "name": "upper_ascii",
+  "path": "UPPER and LOWER, ASCII fast path (BinaryStringData.toUpperCase)",
+  "tier": "FAST"
+ },
+ {
+  "expression": "UPPER(s_utf8)",
+  "functions": [
+   "UPPER",
+   "UPPERCASE"
+  ],
+  "name": "upper_non_ascii",
+  "path": "UPPER on non-ASCII text: falls back to java.lang.String.toUpperCase",
+  "tier": "SLOW"
+ },
+ {
+  "expression": "VARIANT_GET(PARSE_JSON(s_json), '$.id', 'INT')",
+  "functions": [
+   "PARSE_JSON",
+   "VARIANT_GET"
+  ],
+  "name": "variant_get",
+  "path": "PARSE_JSON to a BinaryVariant, then VARIANT_GET",
+  "tier": "SLOW"
+ }
+]
