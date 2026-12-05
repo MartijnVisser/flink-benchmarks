@@ -1387,6 +1387,353 @@
    },
    "run_url": "https://github.com/MartijnVisser/flink-benchmarks/actions/runs/47496028028",
    "time": "2026-12-05T09:07:56Z"
+  },
+  {
+   "env": {
+    "cpu_count": 4,
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "jdk": "17.0.21.1+2",
+    "runner_image": "ubuntu26-20261129.15.1"
+   },
+   "flink": {
+    "commit": "1084d5ccbce9fe2b2c47e7c99316c623fa0b4877",
+    "commit_time": "2026-12-04T19:03:37+0000",
+    "snapshot": "2.5-20261205.002008-41"
+   },
+   "id": "20261205T1332-1084d5ccbc",
+   "raw": "raw/20261205T1332-1084d5ccbc.json",
+   "results": {
+    "arith_decimal": {
+     "alloc_bytes": 349.0110274799999,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 73.18407303061707,
+     "ns_high": 74.52227010777604,
+     "ns_low": 71.8930881967719,
+     "ops_per_ms": 13664.175258210116
+    },
+    "arith_int": {
+     "alloc_bytes": 28.99806000888889,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 44.963855303346946,
+     "ns_high": 48.606169215959206,
+     "ns_low": 41.82936285630195,
+     "ops_per_ms": 22240.085803442296
+    },
+    "array_constructor": {
+     "alloc_bytes": 29.06513965777777,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 49.58661311117273,
+     "ns_high": 51.30951928388988,
+     "ns_low": 47.9756537579506,
+     "ops_per_ms": 20166.73326242325
+    },
+    "array_contains": {
+     "alloc_bytes": 167.36770488000002,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 109.00005177895162,
+     "ns_high": 112.17337069395676,
+     "ns_low": 106.00133610519194,
+     "ops_per_ms": 9174.30756847681
+    },
+    "baseline": {
+     "alloc_bytes": 76.97813789333333,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 48.99083572750574,
+     "ns_high": 50.44882036006155,
+     "ns_low": 47.61475631678245,
+     "ops_per_ms": 20411.980835806673
+    },
+    "case_chain": {
+     "alloc_bytes": 29.501163680000005,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 57.066422355500976,
+     "ns_high": 58.909642536479694,
+     "ns_low": 55.335047459949145,
+     "ops_per_ms": 17523.439506517512
+    },
+    "cast_string_to_int": {
+     "alloc_bytes": 245.00311510666668,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 84.32805019338461,
+     "ns_high": 85.29511233752355,
+     "ns_low": 83.38267099884082,
+     "ops_per_ms": 11858.45039351388
+    },
+    "cast_string_to_timestamp": {
+     "alloc_bytes": 4258.2831,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 1376.2819520426303,
+     "ns_high": 1413.305931220003,
+     "ns_low": 1341.1482669622067,
+     "ops_per_ms": 726.595301577438
+    },
+    "coalesce": {
+     "alloc_bytes": 115.25395875999997,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 54.43258034502616,
+     "ns_high": 55.93337485293936,
+     "ns_low": 53.01021943091427,
+     "ops_per_ms": 18371.350277010635
+    },
+    "compare_string": {
+     "alloc_bytes": 125.05352836,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 75.6929347453742,
+     "ns_high": 77.22643581704385,
+     "ns_low": 74.2191499616984,
+     "ops_per_ms": 13211.272668498465
+    },
+    "concat_function": {
+     "alloc_bytes": 377.5073510666667,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 108.01458597703447,
+     "ns_high": 109.5901102017186,
+     "ns_low": 106.48372081619456,
+     "ops_per_ms": 9258.00891569047
+    },
+    "concat_operator": {
+     "alloc_bytes": 296.73290493333326,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 107.48366043817819,
+     "ns_high": 110.02592292449513,
+     "ns_low": 105.05622788406184,
+     "ops_per_ms": 9303.739711908807
+    },
+    "date_format": {
+     "alloc_bytes": 652.1091692533333,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 230.3431522244924,
+     "ns_high": 235.08328667759955,
+     "ns_low": 225.79039625616878,
+     "ops_per_ms": 4341.3489411024475
+    },
+    "extract_date_unit": {
+     "alloc_bytes": 29.48136377333334,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 104.25084238033043,
+     "ns_high": 108.31653898399797,
+     "ns_low": 100.47931840611157,
+     "ops_per_ms": 9592.248630008917
+    },
+    "extract_time_unit": {
+     "alloc_bytes": 29.64878716444445,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 53.03622282406547,
+     "ns_high": 54.847725473925784,
+     "ns_low": 51.34055450372625,
+     "ops_per_ms": 18855.038061764924
+    },
+    "greatest": {
+     "alloc_bytes": 77.48536087111113,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 46.748404884360184,
+     "ns_high": 47.99638728831904,
+     "ns_low": 45.56367682157062,
+     "ops_per_ms": 21391.104198606634
+    },
+    "in_list": {
+     "alloc_bytes": 28.993527551111107,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 44.890212085101766,
+     "ns_high": 47.09912762661503,
+     "ns_low": 42.87920777899898,
+     "ops_per_ms": 22276.571073093273
+    },
+    "json_object": {
+     "alloc_bytes": 1529.102399155555,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 516.6024977585288,
+     "ns_high": 531.7496091679201,
+     "ns_low": 502.2944295374248,
+     "ops_per_ms": 1935.7242838330635
+    },
+    "json_value": {
+     "alloc_bytes": 1189.5628889333332,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 590.3933684008474,
+     "ns_high": 601.7094890023576,
+     "ns_low": 579.4950267092612,
+     "ops_per_ms": 1693.7859629226905
+    },
+    "json_value_x4": {
+     "alloc_bytes": 2458.3177144000006,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 1107.5180562866449,
+     "ns_high": 1122.580616382582,
+     "ns_low": 1092.85435713645,
+     "ops_per_ms": 902.9198163620572
+    },
+    "like_column_pattern": {
+     "alloc_bytes": 1389.2716219555555,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 500.5289939507119,
+     "ns_high": 513.3782176015708,
+     "ns_low": 488.3072653162164,
+     "ops_per_ms": 1997.8862605079619
+    },
+    "like_literal": {
+     "alloc_bytes": 77.00223049333331,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 66.91922839104109,
+     "ns_high": 69.3333540455385,
+     "ns_low": 64.66756147934743,
+     "ops_per_ms": 14943.388082069943
+    },
+    "map_get": {
+     "alloc_bytes": 317.09133424,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 116.78023776007987,
+     "ns_high": 118.83143043598079,
+     "ns_low": 114.79865627039179,
+     "ops_per_ms": 8563.092687432769
+    },
+    "math_double": {
+     "alloc_bytes": 29.04759904,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 59.38776679964,
+     "ns_high": 60.94750336839462,
+     "ns_low": 57.90587011523658,
+     "ops_per_ms": 16838.484655834236
+    },
+    "parse_url": {
+     "alloc_bytes": 865.5969692444443,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 375.01665795551924,
+     "ns_high": 385.41982389546797,
+     "ns_low": 365.1603317108551,
+     "ops_per_ms": 2666.5482153558364
+    },
+    "regexp_count": {
+     "alloc_bytes": 424.2436353333334,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 509.8756798771505,
+     "ns_high": 519.853066612173,
+     "ns_low": 500.2740671106921,
+     "ops_per_ms": 1961.2624007501988
+    },
+    "regexp_extract": {
+     "alloc_bytes": 503.79686645333334,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 216.21670194497298,
+     "ns_high": 219.70948924008428,
+     "ns_low": 212.83322861635224,
+     "ops_per_ms": 4624.989609981653
+    },
+    "replace": {
+     "alloc_bytes": 169.0470478133333,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 90.4585271952725,
+     "ns_high": 91.83917297659536,
+     "ns_low": 89.11877792713499,
+     "ops_per_ms": 11054.789758419387
+    },
+    "round_double": {
+     "alloc_bytes": 330.1419682799999,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 260.8918479471489,
+     "ns_high": 266.6481877154826,
+     "ns_low": 255.37878935945176,
+     "ops_per_ms": 3833.005928964781
+    },
+    "sha256": {
+     "alloc_bytes": 477.1593467466667,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 208.13255781400474,
+     "ns_high": 213.68587190908255,
+     "ns_low": 202.8605738771041,
+     "ops_per_ms": 4804.630330318808
+    },
+    "similar_to": {
+     "alloc_bytes": 2270.9993658666663,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 564.9838126464965,
+     "ns_high": 575.4583621915366,
+     "ns_low": 554.8837639563285,
+     "ops_per_ms": 1769.9622141664574
+    },
+    "split": {
+     "alloc_bytes": 546.2583516399999,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 253.7668282499233,
+     "ns_high": 257.06100068922103,
+     "ns_low": 250.55601556821696,
+     "ops_per_ms": 3940.625364222726
+    },
+    "startswith": {
+     "alloc_bytes": 77.04065367999998,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 58.72972004956718,
+     "ns_high": 59.745872064469815,
+     "ns_low": 57.74755521442149,
+     "ops_per_ms": 17027.154210100303
+    },
+    "substring_utf8": {
+     "alloc_bytes": 246.59719517333335,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 179.18153883060037,
+     "ns_high": 182.55469702289565,
+     "ns_low": 175.93077430736648,
+     "ops_per_ms": 5580.932090026349
+    },
+    "timestampdiff_month": {
+     "alloc_bytes": 78.84673613333332,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 283.86161852081,
+     "ns_high": 290.59986810258437,
+     "ns_low": 277.42877214653475,
+     "ops_per_ms": 3522.843296712513
+    },
+    "to_timestamp": {
+     "alloc_bytes": 884.2067871111109,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 439.37407855591135,
+     "ns_high": 453.5243204146792,
+     "ns_low": 426.0801130945096,
+     "ops_per_ms": 2275.964943782517
+    },
+    "trim": {
+     "alloc_bytes": 435.3860164,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 100.73349900663548,
+     "ns_high": 102.42402134889375,
+     "ns_low": 99.09787515767806,
+     "ops_per_ms": 9927.184202487877
+    },
+    "try_cast_failing": {
+     "alloc_bytes": 1185.9554439999997,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 1086.8125961722192,
+     "ns_high": 1107.1436392001713,
+     "ns_low": 1067.2147870112797,
+     "ops_per_ms": 920.121834732156
+    },
+    "upper_ascii": {
+     "alloc_bytes": 288.3079092533334,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionBenchmark.function",
+     "ns": 153.4548569577562,
+     "ns_high": 155.66997530833748,
+     "ns_low": 151.30189456114587,
+     "ops_per_ms": 6516.574449483113
+    },
+    "upper_non_ascii": {
+     "alloc_bytes": 394.61728693333333,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 403.8928364561748,
+     "ns_high": 415.4812957549425,
+     "ns_low": 392.93327858313467,
+     "ops_per_ms": 2475.9042739509123
+    },
+    "variant_get": {
+     "alloc_bytes": 2474.2898581333334,
+     "benchmark": "org.apache.flink.sql.benchmark.SqlFunctionSlowBenchmark.function",
+     "ns": 846.6415267225264,
+     "ns_high": 861.7170931555944,
+     "ns_low": 832.0843786425146,
+     "ops_per_ms": 1181.1374335383084
+    }
+   },
+   "run_url": "https://github.com/MartijnVisser/flink-benchmarks/actions/runs/47519951478",
+   "time": "2026-12-05T13:32:50Z"
   }
  ]
 }
